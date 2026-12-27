@@ -49,8 +49,15 @@ export interface StudioProject {
   oneLineInsight: string;
   marketerAngle: string;
   axAngle: string;
-  layoutHint: 'wide-left' | 'portrait-right' | 'landscape-half' | 'qa-poster';
-  visualKind: 'wide-contain' | 'portrait-trio' | 'portrait-cover' | 'landscape-cover' | 'moajo-poster';
+  layoutHint: 'wide-left' | 'portrait-right' | 'wide-full' | 'landscape-half' | 'qa-poster';
+  visualKind:
+    | 'wide-plate'
+    | 'wide-contain'
+    | 'wide-panorama'
+    | 'portrait-trio'
+    | 'portrait-cover'
+    | 'landscape-cover'
+    | 'moajo-poster';
   images: ProjectImage[];
   previewImage?: string;
   metrics: ProjectMetricItem[];
@@ -107,7 +114,7 @@ export interface ChannelGroup {
 
 export const NAV_ITEMS = [
   { href: '#about', label: '소개' },
-  { href: '#works', label: '프로젝트 (7)' },
+  { href: '#works', label: '프로젝트 (8)' },
   { href: '#method', label: '일하는 방식' },
   { href: '#info', label: '배경·채널' },
 ] as const;
@@ -150,23 +157,134 @@ export const HERO_METRICS: StudioMetric[] = [
     detail: '1회 방문 → 최대 5채널 패키지 제작',
   },
   {
-    value: '7개 프로젝트',
-    label: '마케팅 · AX · SEO/AEO/GEO · 앱',
-    detail: '단독 채널 4개 · 협업 서비스 3개 (출시·QA 포함)',
+    value: '8개 케이스',
+    label: '7개 브랜드·채널 (앱 · 마케팅 · AX)',
+    detail: '단독 채널 4개 · 협업 서비스 4개 케이스 (출시·SEO/AEO/GEO·QA)',
   },
-];
-
-export const WORK_FILTERS: { id: WorkCategory; label: string; count: number }[] = [
-  { id: 'all', label: '전체', count: 7 },
-  { id: 'ax', label: 'AX·자동화', count: 5 },
-  { id: 'marketing', label: '마케팅·콘텐츠', count: 6 },
-  { id: 'product', label: '서비스·기획·QA', count: 3 },
 ];
 
 export const STUDIO_PROJECTS: StudioProject[] = [
   {
-    id: 'ssul-shorts',
+    id: 'travel-social-app',
     num: '01',
+    title: '트래블소셜 · 여행 동행 앱',
+    englishTitle: 'TRAVEL SOCIAL · PRODUCT LAUNCH',
+    subtitle: '지도 기반 여행 동행 앱 기획·제작·스토어 출시',
+    period: '2025—2026',
+    categories: ['product', 'ax'],
+    categoryCode: '앱 기획·출시 / QA',
+    ownershipBadge: '공동 기획·제작·출시',
+    isCollaborative: true,
+    headlineMetric: 'iOS 출시 · Android 검증',
+    headlineMetricLabel: '기획→제작→스토어 출시 공동 수행',
+    oneLineInsight:
+      '지도 기반 여행 동행 앱의 기획부터 UI/UX 개선, 실기기 QA, iOS App Store 출시와 Android 출시 전 전략까지 팀 공동으로 완주했습니다.',
+    marketerAngle:
+      '안드로이드 출시 전 타깃 여행자의 탐색·참여 동선을 기준으로 초기 유입·마케팅 전략을 수립하고, 첫 진입 장벽을 낮추는 지도·동행 카드·오픈채팅 화면 구성을 다듬었습니다.',
+    axAngle:
+      '개발 파트너와 기획·제작·스토어 출시를 공동 수행하며 앱 화면 UI/UX 개선, 실기기 테스트 및 QA 체크리스트 점검, Android Play Console 검증까지 출시 전 과정을 체계화했습니다.',
+    layoutHint: 'wide-left',
+    visualKind: 'wide-plate',
+    images: [
+      {
+        src: './images/travelsocial-app.jpg',
+        width: 1400,
+        height: 875,
+        alt: '트래블소셜 여행 동행 앱 실제 화면 3종: 발리 지도 동행 핀 탐색, 동행 상세 카드, 짱구 수다방 오픈채팅',
+        caption: '트래블소셜 앱 핵심 흐름 3화면: ① 지도 기반 동행 핀 탐색 ② 동행 상세 정보·참여 ③ 현지 오픈채팅방.',
+      },
+    ],
+    previewImage: './images/travelsocial-app.jpg',
+    metrics: [
+      { value: 'iOS App Store', label: '실제 스토어 출시 완료 (id6808584661)' },
+      { value: 'Android 검증', label: '실기기 QA 체크리스트·Play Console 점검' },
+      { value: '출시 전 전략', label: 'UI/UX 화면 개선·초기 유입 마케팅 기획' },
+    ],
+    roleSplit: {
+      mineLabel: '본인 담당 범위',
+      mine: '앱 기획·제작·스토어 출시 공동 수행, 앱 화면 UI/UX 개선, 실기기 테스트 및 QA 체크리스트 점검, 안드로이드 출시 전 마케팅·유입 전략 기획',
+      partnerLabel: '협업 범위 (개발 파트너)',
+      partner: '모바일 앱 핵심 개발·백엔드 인프라·스토어 빌드 배포 총괄',
+    },
+    stages: {
+      background:
+        '혼자 떠나는 여행자가 현지에서 식사·액티비티·택시 이동을 함께할 동행을 찾으려 해도, 기존 커뮤니티는 시간·장소·인원이 흩어져 있어 즉시 만나기 어려웠습니다.',
+      reframe:
+        '게시판 목록 중심이 아니라 지도 위 핀으로 장소·시간·예산·인원을 한눈에 확인하고, 동행 상세 카드에서 바로 참여·오픈채팅으로 이어지는 제품 흐름으로 설계했습니다.',
+      workflow:
+        '개발 파트너와 기획부터 제작·스토어 출시까지 공동으로 진행했습니다. 본인은 앱 화면 UI/UX 개선 사항을 정리하고 실기기 테스트와 QA 체크리스트 점검, Android 검증·Play Console 준비, 안드로이드 출시 전 마케팅·유입 전략 기획을 맡았습니다.',
+      results:
+        '공식 웹사이트(travelsocial.app)와 iOS App Store(id6808584661) 정식 출시를 완료했고, Android 출시 전 검증과 초기 유입 전략 기반을 구축했습니다.',
+      retrospect:
+        '출시 직전 실기기 QA와 사용자 흐름 점검을 병행하며 개발 관점에서 놓치기 쉬운 문구·동선 마찰을 다수 줄였습니다. 제품 출시와 마케팅 유입을 하나의 주기로 묶어 설계하는 기준을 다졌습니다.',
+    },
+    links: [
+      { label: '공식 웹사이트', href: 'https://travelsocial.app' },
+      { label: 'iOS App Store', href: 'https://apps.apple.com/kr/app/id6808584661' },
+    ],
+  },
+  {
+    id: 'travel-social-content',
+    num: '02',
+    title: '트래블소셜 · 매거진 v3 & 스레드',
+    englishTitle: 'TRAVEL SOCIAL · CONTENT GROWTH',
+    subtitle: '인스타 매거진 v3(01~59호) · 스레드 공식 화법(29건)',
+    period: '2025—2026',
+    categories: ['marketing', 'ax'],
+    categoryCode: '콘텐츠 마케팅 / AX 제작',
+    ownershipBadge: '마케팅·콘텐츠 전담',
+    isCollaborative: true,
+    headlineMetric: '01~59호 · 29건',
+    headlineMetricLabel: '매거진 v3 초안 · 스레드 직접 운영',
+    oneLineInsight:
+      '앱 기능 홍보 대신 여행자가 저장·공유하고 싶은 인스타 매거진 v3와 스레드 공식 화법으로 초기 유입 구조를 전담 설계했습니다.',
+    marketerAngle:
+      '주제·표지·사진·훅·게시 주기를 직접 결정하며 매거진 v3 초안 01~59호(발행 보관 14편, 45호 삿포로편 직접 업로드)를 구축했고, 스레드 공식 계정을 시작해 화법 정립과 29건 직접 운영을 수행했습니다.',
+    axAngle:
+      '첫 화면 텍스트를 덜어내고 영상·훅을 강화하는 반복 개선 기준을 매거진 v3(캐러셀 + 나레이션 릴스) 제작 체계로 정리하고, 스레드 공식 화법 가이드로 일관된 발행 루틴을 만들었습니다.',
+    layoutHint: 'portrait-right',
+    visualKind: 'portrait-cover',
+    images: [
+      {
+        src: './images/travelsocial-sapporo.jpg',
+        width: 960,
+        height: 1280,
+        alt: '트래블소셜 인스타 매거진 v3 45호 겨울 삿포로 처음이라면 이것부터 7가지 표지',
+        caption: '인스타 매거진 v3 45호 「겨울 삿포로 처음이라면 이것부터 7가지」 직접 업로드 표지.',
+      },
+    ],
+    previewImage: './images/travelsocial-sapporo.jpg',
+    metrics: [
+      { value: '01~59호', label: '인스타 매거진 v3 초안 (발행 보관 14편)' },
+      { value: '45호 삿포로', label: '표지·훅 개선 후 직접 업로드' },
+      { value: '29건 운영', label: '스레드 공식 계정 시작·화법 정립 (~11/3)' },
+    ],
+    roleSplit: {
+      mineLabel: '본인 담당 범위',
+      mine: '인스타 매거진 v3 전 과정(주제·표지·사진·훅·게시 주기 기획, 초안 01~59호·발행 보관 14편·45호 삿포로편 직접 업로드), 스레드 공식 계정 시작·화법 정립·직접 운영(11/3까지 29건 기록)',
+      partnerLabel: '협업 범위 (제품 팀)',
+      partner: '트래블소셜 앱 제품 개발 및 서비스 운영과 채널 방향 공유',
+    },
+    stages: {
+      background:
+        '여행 동행 앱을 알릴 때 앱 기능 설명만 반복하면 광고처럼 지나치기 쉬워, 여행자가 먼저 저장하고 팔로우하고 싶어지는 공식 콘텐츠 채널과 화법이 필요했습니다.',
+      reframe:
+        '첫 화면에 텍스트를 빼곡히 채우던 기존 카드 구성을 과감히 버리고, 첫 장 텍스트를 줄이고 사진·영상·강한 훅을 전면에 세운 인스타 매거진 v3(캐러셀 + 나레이션 릴스)와 친근한 스레드 공식 화법으로 재정의했습니다.',
+      workflow:
+        '여행 시즌과 도시별 수요를 기준으로 주제·표지·사진·훅·게시 주기를 직접 결정했습니다. 매거진 v3 초안 01~59호를 제작·피드백하며 발행 보관 14편을 축적하고(45호 삿포로편 직접 업로드), 스레드 공식 계정을 열어 화법을 정립한 뒤 11월 3일까지 29건을 직접 게시했습니다.',
+      results:
+        '인스타그램(@travel_social.app) 매거진 v3와 스레드(@travel_social.app) 공식 채널의 제작 기준·화법·발행 체계를 구축해 앱 홍보와 여행 정보 유입을 자연스럽게 연결했습니다.',
+      retrospect:
+        '발행 체계와 화법 정립은 완수했으나 초기에 게시물별 저장·유입 전환 지표의 정기 추적 루틴이 부족했습니다. 이후 채널 운영에서는 제작과 동시에 지표 트래킹 단계를 필수 연결했습니다.',
+    },
+    links: [
+      { label: '인스타그램 @travel_social.app', href: 'https://www.instagram.com/travel_social.app' },
+      { label: '스레드 @travel_social.app', href: 'https://www.threads.com/@travel_social.app' },
+    ],
+  },
+  {
+    id: 'ssul-shorts',
+    num: '03',
     title: '썰정집',
     englishTitle: 'SSUL SHORT-FORM SYSTEM',
     subtitle: '유튜브 사연 쇼츠 135편 공개',
@@ -223,7 +341,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'miwoo-memo',
-    num: '02',
+    num: '04',
     title: '미우 메모',
     englishTitle: 'MIWOO MEMO ARCHIVE',
     subtitle: '직접 다녀온 가게 5채널 원소스 멀티유즈',
@@ -297,10 +415,10 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'seedlit',
-    num: '03',
+    num: '05',
     title: '씨드릿 & 캑터스 커리 클럽',
     englishTitle: 'SEEDLIT · SEO / AEO / GEO',
-    subtitle: '동네 가게 AI 검색 최적화 서비스 및 대표 고객 납품',
+    subtitle: '동네 가게 AI 검색 최적화 서비스 및 주요 고객 납품',
     period: '2026',
     categories: ['ax', 'marketing', 'product'],
     categoryCode: 'SEO·AEO·GEO / 기획·납품',
@@ -312,16 +430,16 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     marketerAngle:
       'SEO·AEO·GEO(검색엔진·AI 답변엔진·생성형 검색 최적화) 구조로 가게 정보를 설계하고, 캑터스 커리 클럽의 브랜드 방향("카레를 핑계로 모이는 동네 클럽")과 사장님 눈높이의 /ai-seo/ 진단·대시보드 문구를 정비했습니다.',
     axAngle:
-      '대표 고객 사례 캑터스 커리 클럽(cactuscurryclub.kr)의 기획·제작·관리 화면·도메인 연결(2026-12-22)을 납품하고, 기술적 지표를 비전문가 사장님이 바로 이해할 수 있는 진단 입력 흐름과 대시보드 구조로 개선했습니다.',
-    layoutHint: 'wide-left',
-    visualKind: 'wide-contain',
+      '주요 고객 사례 캑터스 커리 클럽(cactuscurryclub.kr)의 기획·제작·관리 화면·도메인 연결(2026-12-22)을 납품하고, 기술적 지표를 비전문가 사장님이 바로 이해할 수 있는 진단 입력 흐름과 대시보드 구조로 개선했습니다.',
+    layoutHint: 'wide-full',
+    visualKind: 'wide-panorama',
     images: [
       {
         src: './images/cactus-curry-pc.jpg',
         width: 1400,
         height: 518,
         alt: '캑터스 커리 클럽 PC 홈페이지 완성본 주요 화면 7종 모음',
-        caption: '대표 고객 납품 사례 캑터스 커리 클럽(cactuscurryclub.kr) — SEO·AEO·GEO 최적화 홈페이지 PC 주요 화면 7종.',
+        caption: '주요 고객 납품 사례 캑터스 커리 클럽(cactuscurryclub.kr) — SEO·AEO·GEO 최적화 홈페이지 PC 주요 화면 7종.',
       },
     ],
     previewImage: './images/cactus-curry-pc.jpg',
@@ -332,9 +450,9 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     ],
     roleSplit: {
       mineLabel: '본인 담당 범위',
-      mine: 'SEO·AEO·GEO 이해 기반 최적화 홈페이지 구성, 대표 납품 캑터스 커리 클럽 기획·브랜드 방향("카레를 핑계로 모이는 동네 클럽")·제작·관리 화면·도메인 연결, /ai-seo/ 진단 화면 개편, 사장님 눈높이 대시보드 개선, 무료 진단 운영',
-      partnerLabel: '협업 범위 (형 · 배건아 대표)',
-      partner: '서버·결제·측정 및 글쓰기 엔진 개발 총괄',
+      mine: 'SEO·AEO·GEO 이해 기반 최적화 홈페이지 구성, 캑터스 커리 클럽 기획·브랜드 방향("카레를 핑계로 모이는 동네 클럽")·제작·관리 화면·도메인 연결, /ai-seo/ 진단 화면 개편, 사장님 눈높이 대시보드 개선, 무료 진단 운영',
+      partnerLabel: '협업 범위 (개발 파트너)',
+      partner: '백엔드 서버·결제·측정 및 글쓰기 엔진 개발 담당',
     },
     stages: {
       background:
@@ -342,9 +460,9 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       reframe:
         '단순 예쁜 소개 페이지나 개발자 중심 지표 나열 대신, SEO·AEO·GEO 관점에서 가게의 정체성·메뉴·위치·맥락을 명확히 구조화한 홈페이지와 사장님 언어로 번역된 진단·대시보드 경험으로 재설계했습니다.',
       workflow:
-        '형이 서버·결제·측정/글쓰기 엔진을 담당하고, 본인은 SEO·AEO·GEO 최적화 홈페이지 구성과 대표 고객 캑터스 커리 클럽의 브랜드 방향("카레를 핑계로 모이는 동네 클럽") 기획·제작·관리 화면·도메인 연결을 수행했습니다. 동시에 /ai-seo/ 진단 입력 화면과 고객 대시보드를 사장님 눈높이로 개편했습니다.',
+        '백엔드·결제·측정/글쓰기 엔진은 개발 파트너가 담당하고, 본인은 SEO·AEO·GEO 최적화 홈페이지 구성과 주요 고객 캑터스 커리 클럽의 브랜드 방향("카레를 핑계로 모이는 동네 클럽") 기획·제작·관리 화면·도메인 연결을 수행했습니다. 동시에 /ai-seo/ 진단 입력 화면과 고객 대시보드를 사장님 눈높이로 개편했습니다.',
       results:
-        '씨드릿 공식 서비스(seedlit.co)와 진단 화면(/ai-seo/)을 운영 중이며, 대표 고객 사례 캑터스 커리 클럽(cactuscurryclub.kr) 홈페이지를 2026년 12월 22일 납품 완료했습니다.',
+        '씨드릿 공식 서비스(seedlit.co)와 진단 화면(/ai-seo/)을 운영 중이며, 주요 고객 사례 캑터스 커리 클럽(cactuscurryclub.kr) 홈페이지를 2026년 12월 22일 납품 완료했습니다.',
       retrospect:
         '홈페이지 자동 제작 시제품도 직접 실험해 보았으나 실제 납품 품질과 브랜드 개성이 우선이라고 판단해 무리하게 자동화하지 않았습니다. 고객이 받는 최종 완성도를 기준으로 자동화 경계를 세웠습니다.',
     },
@@ -355,68 +473,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     ],
   },
   {
-    id: 'travel-social',
-    num: '04',
-    title: '트래블소셜',
-    englishTitle: 'TRAVEL SOCIAL APP & MAGAZINE',
-    subtitle: '여행 동행 앱 공동 출시 · 인스타 매거진 v3 · 스레드 운영',
-    period: '2025—2026',
-    categories: ['marketing', 'product'],
-    categoryCode: '앱 출시 / 마케팅 전 과정',
-    ownershipBadge: '공동 수행 · 마케팅 전담',
-    isCollaborative: true,
-    headlineMetric: '01~59호 · 29건',
-    headlineMetricLabel: '매거진 v3 초안 · 스레드 운영',
-    oneLineInsight: '앱 기획·제작·스토어 출시를 형과 공동 수행하고, 인스타 매거진 v3와 스레드 공식 화법 등 마케팅 전 과정을 담당했습니다.',
-    marketerAngle:
-      '앱 기능 홍보 대신 여행자가 저장하고 싶은 인스타 매거진 v3(주제·표지·훅·게시 주기 기획, 초안 01~59호·발행 보관 14편, 45호 삿포로 직접 업로드)와 친근한 스레드 공식 화법(29건 운영)을 구축했습니다.',
-    axAngle:
-      '앱 기획부터 제작·스토어 출시까지 형과 공동으로 수행하며 UI/UX 개선·안드로이드 검증에 참여했고, 매거진 v3(캐러셀+나레이션 릴스)와 스레드 운영을 반복 가능한 제작 워크플로우로 정리했습니다.',
-    layoutHint: 'portrait-right',
-    visualKind: 'portrait-cover',
-    images: [
-      {
-        src: './images/travelsocial-sapporo.jpg',
-        width: 960,
-        height: 1280,
-        alt: '트래블소셜 인스타 매거진 v3 45호 겨울 삿포로 처음이라면 이것부터 7가지 표지',
-        caption: '인스타 매거진 v3 45호 「겨울 삿포로 처음이라면 이것부터 7가지」 직접 업로드 표지.',
-      },
-    ],
-    previewImage: './images/travelsocial-sapporo.jpg',
-    metrics: [
-      { value: '기획→출시', label: '앱 기획·제작·스토어 출시 공동 수행' },
-      { value: '01~59호 (14편)', label: '인스타 매거진 v3 초안·발행 보관' },
-      { value: '29건 운영', label: '스레드 공식 화법 정립·직접 게시' },
-    ],
-    roleSplit: {
-      mineLabel: '본인 담당 범위',
-      mine: '앱 기획·제작·스토어 출시 공동 수행(UI/UX 수정·QA·안드로이드 검증 포함), 안드로이드 출시 전 마케팅 기획 전담, 인스타 매거진 v3 전 과정(주제·표지·훅·게시 주기, 초안 01~59호·발행 보관 14편·45호 삿포로 직접 업로드), 스레드 화법 정립·29건 운영',
-      partnerLabel: '협업 범위 (형 · 배건아 대표)',
-      partner: '여행 동행 앱 기획·제작·스토어 출시 공동 수행 및 주 개발 총괄',
-    },
-    stages: {
-      background:
-        '여행 동행 앱을 직접 기획·제작해 스토어에 출시하는 과정에서, 앱 기능만 나열하는 홍보를 넘어 타깃 여행자가 먼저 저장하고 팔로우할 공식 콘텐츠 채널과 화법이 필요했습니다.',
-      reframe:
-        '첫 장에 텍스트가 빽빽하던 기존 카드뉴스 대신, 표지 텍스트를 과감히 덜어내고 강한 훅과 시각 요소를 전면에 세운 인스타 매거진 v3와 여행자 눈높이의 스레드 공식 화법으로 전면 개편했습니다.',
-      workflow:
-        '형과 앱 기획·제작·스토어 출시를 공동 수행하는 한편, 안드로이드 출시 전 마케팅 기획과 콘텐츠 채널 운영 전 과정을 담당했습니다. 매거진 v3의 주제·표지·훅·게시 주기를 설계해 초안 01~59호·발행 보관 14편을 축적하고(45호 삿포로 직접 업로드), 스레드 공식 화법을 정립해 29건을 직접 운영했습니다.',
-      results:
-        '트래블소셜 공식 웹(travelsocial.app)과 iOS App Store 출시를 완료하고, 인스타그램 매거진 v3 및 스레드 공식 채널의 지속 운영 체계를 마련했습니다.',
-      retrospect:
-        '콘텐츠 발행과 화법 정립은 완수했으나 저장·유입 전환 지표의 정기 추적 루틴이 초기에 약했습니다. 이후 운영 채널에서는 제작 워크플로우에 지표 점검 단계를 필수 연결했습니다.',
-    },
-    links: [
-      { label: '공식 웹사이트', href: 'https://travelsocial.app' },
-      { label: 'iOS App Store', href: 'https://apps.apple.com/kr/app/id6808584661' },
-      { label: '인스타그램 @travel_social.app', href: 'https://www.instagram.com/travel_social.app' },
-      { label: '스레드 @travel_social.app', href: 'https://www.threads.com/@travel_social.app' },
-    ],
-  },
-  {
     id: 'unnamed-restoration',
-    num: '05',
+    num: '06',
     title: '이름 없는 복원실',
     englishTitle: 'UNNAMED RESTORATION ARCHIVE',
     subtitle: '유튜브 역사 인물 영상 18편 공개',
@@ -476,7 +534,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'anime-biography',
-    num: '06',
+    num: '07',
     title: '애니 인물록',
     englishTitle: 'ANIME BIOGRAPHY PIPELINE',
     subtitle: '유튜브 인물 서사 영상 17편 공개',
@@ -536,14 +594,14 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'moajo',
-    num: '07',
+    num: '08',
     title: '모아조',
     englishTitle: 'MOAJO · 4-PLATFORM LOCAL QA',
     subtitle: '유료 수집함 앱 출시 전 4플랫폼 로컬 QA',
     period: '2026.12',
     categories: ['product'],
     categoryCode: 'QA / 4플랫폼 검증',
-    ownershipBadge: '협업 · 4플랫폼 로컬 QA',
+    ownershipBadge: '팀 협업 · 4플랫폼 로컬 QA',
     isCollaborative: true,
     headlineMetric: '웹 35 · 맥 23 · 문서 2',
     headlineMetricLabel: '4플랫폼 v2.2 로컬 QA 이슈 발견',
@@ -563,7 +621,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     roleSplit: {
       mineLabel: '본인 담당 범위',
       mine: '2026-12-17부터 웹·macOS·iOS 시뮬레이터·Android 실기기(갤럭시 S20 FE) 4플랫폼 v2.2 로컬 QA 수행, 웹 35건·맥 23건 이슈 및 실행 가이드 오류 2건 발견·정리',
-      partnerLabel: '협업 범위 (형 · 배건아 대표)',
+      partnerLabel: '협업 범위 (제품 개발팀)',
       partner: '모아조(moajo.app) 제품 기획·개발·디자인·스토어 심사 및 출시 총괄 (출시 전)',
     },
     stages: {
@@ -572,7 +630,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       reframe:
         '체크리스트 항목만 단편적으로 누르는 대신, 4개 플랫폼 실기기와 시뮬레이터를 실제로 오가며 동기화·UI·설치 흐름을 대조하고 개발자 실행 가이드 문서 자체의 재현성까지 검증 범위에 포함했습니다.',
       workflow:
-        '2026년 12월 17일부터 웹, macOS 데스크톱, iOS 시뮬레이터, Android 실기기(갤럭시 S20 FE) 4플랫폼에서 v2.2 로컬 빌드를 직접 구동하며 화면 깨짐·기능 오류·셋업 문서를 전수 점검했습니다.',
+        '제품 개발·디자인·출시는 제품 개발팀이 담당하고, 본인은 2026년 12월 17일부터 웹, macOS 데스크톱, iOS 시뮬레이터, Android 실기기(갤럭시 S20 FE) 4플랫폼에서 v2.2 로컬 빌드를 직접 구동하며 화면 깨짐·기능 오류·셋업 문서를 전수 점검했습니다.',
       results:
         '웹 35건, macOS 23건의 이슈와 iOS·Android 검증 결과를 정리해 전달했으며, 데스크톱 실행 옵션 누락 및 Xcode 27.2 프로젝트 열림 오류 등 실행 가이드 오류 2건을 함께 찾아냈습니다.',
       retrospect:
@@ -581,6 +639,25 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     links: [
       { label: '모아조 안내 (출시 전)', href: 'https://moajo.app' },
     ],
+  },
+];
+
+export const WORK_FILTERS: { id: WorkCategory; label: string; count: number }[] = [
+  { id: 'all', label: '전체', count: STUDIO_PROJECTS.length },
+  {
+    id: 'ax',
+    label: 'AX·자동화',
+    count: STUDIO_PROJECTS.filter((p) => p.categories.includes('ax')).length,
+  },
+  {
+    id: 'marketing',
+    label: '마케팅·콘텐츠',
+    count: STUDIO_PROJECTS.filter((p) => p.categories.includes('marketing')).length,
+  },
+  {
+    id: 'product',
+    label: '서비스·기획·QA',
+    count: STUDIO_PROJECTS.filter((p) => p.categories.includes('product')).length,
   },
 ];
 
@@ -747,7 +824,7 @@ export const CAREER_ENTRIES: CareerEntry[] = [
   {
     period: '2024.05 — 현재',
     title: '콘텐츠 마케팅 & AI 업무 자동화 운영',
-    detail: '유튜브 3개 채널(170편+)·미우 메모(32개 매장) 단독 운영, 씨드릿·트래블소셜·모아조 공동 수행 및 QA',
+    detail: '유튜브 3개 채널(170편+)·미우 메모(32개 매장) 단독 운영, 트래블소셜·씨드릿·모아조 협업 수행 및 QA',
   },
   {
     period: '2023.10 — 2024.05',
@@ -757,7 +834,7 @@ export const CAREER_ENTRIES: CareerEntry[] = [
   {
     period: '2021.03 — 2023.06',
     title: '대한민국 육군 공병 중위 전역 (ROTC)',
-    detail: '육군 공병 장교 복무 및 전역',
+    detail: '육군 공병 장교 복무 및 전역 · 후임 및 장병 대상 안보 교육·군사학 교육 수행',
   },
   {
     period: '2017.03 — 2021.02',
@@ -767,6 +844,15 @@ export const CAREER_ENTRIES: CareerEntry[] = [
 ];
 
 export const CHANNEL_GROUPS: ChannelGroup[] = [
+  {
+    name: '트래블소셜',
+    links: [
+      { label: '웹사이트', href: 'https://travelsocial.app' },
+      { label: 'iOS App Store', href: 'https://apps.apple.com/kr/app/id6808584661' },
+      { label: '인스타그램', href: 'https://www.instagram.com/travel_social.app' },
+      { label: '스레드', href: 'https://www.threads.com/@travel_social.app' },
+    ],
+  },
   {
     name: '유튜브 채널',
     links: [
@@ -790,15 +876,6 @@ export const CHANNEL_GROUPS: ChannelGroup[] = [
       { label: '씨드릿 (seedlit.co)', href: 'https://seedlit.co' },
       { label: 'AI 검색 진단 (/ai-seo/)', href: 'https://seedlit.co/ai-seo/' },
       { label: '캑터스 커리 클럽', href: 'https://cactuscurryclub.kr' },
-    ],
-  },
-  {
-    name: '트래블소셜',
-    links: [
-      { label: '웹사이트', href: 'https://travelsocial.app' },
-      { label: 'iOS App Store', href: 'https://apps.apple.com/kr/app/id6808584661' },
-      { label: '인스타그램', href: 'https://www.instagram.com/travel_social.app' },
-      { label: '스레드', href: 'https://www.threads.com/@travel_social.app' },
     ],
   },
   {

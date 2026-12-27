@@ -657,6 +657,28 @@ div[id] {
   border: 1px solid var(--rule-light);
 }
 
+.gallery-frame-plate {
+  background: var(--bg-paper);
+  aspect-ratio: 16 / 10;
+}
+
+.gallery-frame-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-frame-panorama {
+  padding: clamp(20px, 2.8vw, 38px);
+  background: var(--bg-paper);
+}
+
+.gallery-frame-panorama img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .gallery-frame-wide {
   padding: clamp(16px, 2.2vw, 28px);
   background: var(--bg-paper);

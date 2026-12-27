@@ -108,14 +108,18 @@ function getGallerySlotClass(project: StudioProject, index: number, isFiltered: 
         return 'span-7';
       case 'portrait-right':
         return 'span-5 stagger-down';
+      case 'wide-full':
+        return 'span-12';
       case 'landscape-half':
-        return index === 5 ? 'span-6 stagger-down' : 'span-6';
+        return index === 6 ? 'span-6 stagger-down' : 'span-6';
       case 'qa-poster':
         return 'span-12';
     }
   }
 
-  if (project.visualKind === 'moajo-poster') return 'span-12';
+  if (project.visualKind === 'moajo-poster' || project.visualKind === 'wide-panorama') {
+    return 'span-12';
+  }
   return index % 2 === 1 ? 'span-6 stagger-down' : 'span-6';
 }
 
@@ -171,7 +175,7 @@ export function WorksArchive({ onSelectProject }: WorksArchiveProps) {
             </p>
           </div>
           <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
-            SHOWING {String(filteredProjects.length).padStart(2, '0')} / 07
+            SHOWING {String(filteredProjects.length).padStart(2, '0')} / {String(STUDIO_PROJECTS.length).padStart(2, '0')}
           </span>
         </div>
 
@@ -293,6 +297,26 @@ export function WorksArchive({ onSelectProject }: WorksArchiveProps) {
                               />
                             </div>
                           </div>
+                        </div>
+                      ) : project.visualKind === 'wide-plate' ? (
+                        <div className="gallery-frame gallery-frame-plate">
+                          <img
+                            src={project.images[0].src}
+                            width={project.images[0].width}
+                            height={project.images[0].height}
+                            alt={project.images[0].alt}
+                            className="gallery-img-zoom"
+                          />
+                        </div>
+                      ) : project.visualKind === 'wide-panorama' ? (
+                        <div className="gallery-frame gallery-frame-panorama">
+                          <img
+                            src={project.images[0].src}
+                            width={project.images[0].width}
+                            height={project.images[0].height}
+                            alt={project.images[0].alt}
+                            className="gallery-img-zoom"
+                          />
                         </div>
                       ) : project.visualKind === 'wide-contain' ? (
                         <div className="gallery-frame gallery-frame-wide">

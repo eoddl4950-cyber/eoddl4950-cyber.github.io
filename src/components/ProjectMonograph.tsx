@@ -82,7 +82,9 @@ export function ProjectMonograph({
             {/* Sticky Top Bar */}
             <div className="monograph-topbar">
               <div className="monograph-topbar-meta">
-                <span style={{ color: 'var(--ink)', fontWeight: 600 }}>MONOGRAPH {project.num}</span>
+                <span style={{ color: 'var(--ink)', fontWeight: 600 }}>
+                  MONOGRAPH {project.num} / {String(allProjects.length).padStart(2, '0')}
+                </span>
                 <span>/</span>
                 <span>{project.englishTitle}</span>
                 <span>/</span>
