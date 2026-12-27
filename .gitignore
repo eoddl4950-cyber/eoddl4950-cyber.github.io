@@ -1,0 +1,7 @@
+node_modules
+dist
+.verify
+.hallmark
+*.tsbuildinfo
+.DS_Store
+*.local
