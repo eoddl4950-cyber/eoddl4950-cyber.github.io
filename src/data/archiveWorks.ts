@@ -730,8 +730,8 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
     viewerType: 'slide-deck',
     brand: '보험로드',
     statusTag: '실무 썸네일',
-    title: '유튜브 보험 가이드 썸네일 3종',
-    description: '간병인보험·암보험·30대 직장인 단체보험 주제의 핵심 질문을 한눈에 읽히게 구성한 16:9 썸네일 3종입니다.',
+    title: '유튜브 대표 썸네일 3종',
+    description: '종합보험 설계안 공개·입점 설계사 모집 안내·산후조리원 보험 가이드 주제의 핵심 수치와 조건을 한눈에 읽히게 구성한 16:9 썸네일 3종입니다.',
     formatLabel: '16:9 · 3종',
     aspect: '16:9',
     cover: { src: './archive/thumbs/yt-boheomroad/thumb-01.jpg', width: 1280, height: 720 },
@@ -740,9 +740,9 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
       'thumb',
       Array(3).fill([1280, 720]),
       [
-        '간병인보험 가이드 — 가입 구조부터 받는 조건까지 한 번에',
-        '암보험 가이드 — 실제 치료비부터 특약 비교까지',
-        '30대 직장인 단체보험 — 단체보험의 숨겨진 허점',
+        '종합보험 설계안 공개 — 5년간 94%가 유지한 종합보험 설계안 공개! (대표 영상 · 조회수 1.8만 회)',
+        '입점 설계사 모집 안내 — 보험로드 입점 설계사 모집 안내 · 지원 자격 5가지',
+        '산후조리원 보험 가이드 — 출산 1년 전엔 가입해야 최대 140만 원 받습니다',
       ]
     ),
   },
