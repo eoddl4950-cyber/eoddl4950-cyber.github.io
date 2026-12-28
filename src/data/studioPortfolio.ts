@@ -159,7 +159,7 @@ export const HERO_METRICS: StudioMetric[] = [
   {
     value: '8개 케이스',
     label: '7개 브랜드·채널 (앱 · 마케팅 · AX)',
-    detail: '단독 채널 4개 · 협업 서비스 4개 케이스 (앱 공동 개발·출시·SEO/AEO/GEO·QA)',
+    detail: '단독 채널 4개 · 협업 서비스 4개 케이스 (앱 공동 개발·출시·SEO/AEO/GEO·프로덕트)',
   },
 ];
 
@@ -596,45 +596,46 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'moajo',
     num: '08',
     title: '모아조',
-    englishTitle: 'MOAJO · 4-PLATFORM LOCAL QA',
-    subtitle: '유료 수집함 앱 출시 전 4플랫폼 로컬 QA',
-    period: '2026.12',
+    englishTitle: 'MOAJO · LOCAL-FIRST CAPTURE INBOX',
+    subtitle: '링크·사진·메모·파일을 한곳에 모아 PC 작업으로 잇는 크로스플랫폼 수집함',
+    period: '2026',
     categories: ['product'],
-    categoryCode: 'QA / 4플랫폼 검증',
-    ownershipBadge: '팀 협업 · 4플랫폼 로컬 QA',
+    categoryCode: '프로덕트 기획 / 크로스플랫폼',
+    ownershipBadge: '프로덕트 기획·검증',
     isCollaborative: true,
-    headlineMetric: '웹 35 · 맥 23 · 문서 2',
-    headlineMetricLabel: '4플랫폼 v2.2 로컬 QA 이슈 발견',
-    oneLineInsight: '출시 전 웹·맥·iOS 시뮬레이터·Android 실기기(S20 FE) 4플랫폼을 직접 검증해 이슈 58건+와 실행 가이드 오류 2건을 발견했습니다.',
+    headlineMetric: '6형식 · 5플랫폼',
+    headlineMetricLabel: '로컬 우선 수집함 · 출시 준비 중',
+    oneLineInsight:
+      '메신저·탭·갤러리에 흩어지는 자료를 로그인 없이 즉시 담고, PC 작업실과 공유 링크(moajo.link)까지 한 흐름으로 잇기 위해 기획한 작업 수집함입니다.',
     marketerAngle:
-      '유료 제품 출시 전 실제 사용자가 처음 마주하는 온보딩·기기 전환·설치 흐름의 막힘을 사용자 관점에서 잡아내 초기 이탈 리스크를 줄였습니다.',
+      '“링크·사진·메모, 한곳에 모아조.”라는 핵심 약속을 중심으로 흩어진 자료 수집의 불편을 직관적으로 정리하고, 공유 링크(moajo.link) 수신자가 로그인 없이 열람한 뒤 내 수집함으로 자연스럽게 이어지는 구조를 설계했습니다.',
     axAngle:
-      '웹·macOS·iOS 시뮬레이터·Android 실기기(갤럭시 S20 FE) 4환경 v2.2 로컬 QA를 체계적으로 수행하고, 개발 실행 가이드 자체의 결함 2건(데스크톱 실행 옵션 누락, Xcode 27.2 열림 오류)까지 재현 조건과 함께 문서화했습니다.',
+      '수집한 링크·메모·캡처 묶음에 한 줄 맥락과 AI 할 일을 붙여두고, 같은 Wi-Fi와 클라우드 흐름을 거쳐 PC 작업 폴더와 AI 도구 활용으로 곧바로 꺼내 쓸 수 있는 로컬 우선 구조를 검증했습니다.',
     layoutHint: 'qa-poster',
     visualKind: 'moajo-poster',
     images: [],
     metrics: [
-      { value: '웹 35건', label: '웹 플랫폼 로컬 QA 이슈 발견' },
-      { value: 'macOS 23건', label: '데스크톱 로컬 QA 이슈 발견' },
-      { value: '가이드 2건', label: '실행 옵션 누락 · Xcode 27.2 오류 제보' },
+      { value: '6가지 형식', label: '링크·텍스트·사진·영상·음성·파일 즉시 수집' },
+      { value: '5개 플랫폼', label: '웹 · macOS · Windows · iOS · Android' },
+      { value: '로컬 시작 · 웹 공유', label: '무로그인 수집 + moajo.link 비로그인 열람' },
     ],
     roleSplit: {
-      mineLabel: '본인 담당 범위',
-      mine: '2026-12-17부터 웹·macOS·iOS 시뮬레이터·Android 실기기(갤럭시 S20 FE) 4플랫폼 v2.2 로컬 QA 수행, 웹 35건·맥 23건 이슈 및 실행 가이드 오류 2건 발견·정리',
-      partnerLabel: '협업 범위 (제품 개발팀)',
-      partner: '모아조(moajo.app) 제품 기획·개발·디자인·스토어 심사 및 출시 총괄 (출시 전)',
+      mineLabel: '기획 방향',
+      mine: '밖에서 휴대폰으로 모은 링크·사진·메모·파일이 흩어지지 않고, PC 작업실과 웹까지 맥락 그대로 이어지는 로컬 우선 작업 수집함',
+      partnerLabel: '대상 플랫폼 · 현황',
+      partner: '웹 · macOS · Windows · iOS · Android 크로스플랫폼 설계 및 출시 준비 중 (moajo.app)',
     },
     stages: {
       background:
-        '링크·사진·녹음을 한곳에 모아 내 컴퓨터 폴더로 보내는 유료 수집함 앱(모아조)이 스토어 출시를 앞두고 웹·맥·iOS·Android 4플랫폼 동시 품질 검증이 필요했습니다.',
+        '이동 중 휴대폰에서 마주치는 레퍼런스 링크, 현장 사진, 짧은 음성, 파일이 메신저·브라우저 탭·사진 앱·메모 앱 여기저기에 흩어져 정작 PC에서 실제 작업을 시작할 때 원본과 맥락을 다시 찾기 어려웠습니다.',
       reframe:
-        '체크리스트 항목만 단편적으로 누르는 대신, 4개 플랫폼 실기기와 시뮬레이터를 실제로 오가며 동기화·UI·설치 흐름을 대조하고 개발자 실행 가이드 문서 자체의 재현성까지 검증 범위에 포함했습니다.',
+        '단순 북마크 보관이 아니라 “폰에서 먼저 담고, PC에서 찾아 바로 쓰는 작업 수집함”으로 방향을 잡았습니다. 복잡한 폴더 설정이나 강제 입력 대신 6가지 형식을 공유 시트와 수집 패드로 즉시 담고, 설치 앱은 로그인 없이 로컬 수집을 바로 시작하도록 진입 장벽을 낮췄습니다.',
       workflow:
-        '제품 개발·디자인·출시는 제품 개발팀이 담당하고, 본인은 2026년 12월 17일부터 웹, macOS 데스크톱, iOS 시뮬레이터, Android 실기기(갤럭시 S20 FE) 4플랫폼에서 v2.2 로컬 빌드를 직접 구동하며 화면 깨짐·기능 오류·셋업 문서를 전수 점검했습니다.',
+        '링크·텍스트·사진·영상·원음·파일 6형식을 한 수집함에 모으고 필요할 때만 카테고리·한 줄 메모·AI 할 일을 붙이는 구조로 설계했습니다. 같은 Wi-Fi에서 휴대폰과 PC(macOS·Windows) 간 원본이 이어지고, 필요한 항목만 골라 별도 공유 도메인(moajo.link)으로 보내면 받는 사람은 로그인 없이 열람할 수 있게 분리했습니다.',
       results:
-        '웹 35건, macOS 23건의 이슈와 iOS·Android 검증 결과를 정리해 전달했으며, 데스크톱 실행 옵션 누락 및 Xcode 27.2 프로젝트 열림 오류 등 실행 가이드 오류 2건을 함께 찾아냈습니다.',
+        '파란빛을 덜어낸 무채색 다크 인터페이스 기준으로 웹·macOS·Windows·iOS·Android 5개 플랫폼의 수집·정리·공유 경험을 일관되게 검증하며 공식 안내 페이지(moajo.app) 운영과 스토어 출시 준비를 진행하고 있습니다.',
       retrospect:
-        '개발자가 익숙해서 지나치기 쉬운 실기기 전환 맥락과 초기 실행 문서의 빈틈을 잡아내는 QA 역량을 확인했습니다. 미출시 제품 보호 원칙에 따라 앱 스크린샷은 공개하지 않고 검증 명세로만 기록합니다.',
+        '기능을 많이 얹는 것보다 첫 실행에서 설명 없이 바로 담고 PC에서 원본을 다시 여는 한 번의 경험이 제품 신뢰를 결정한다는 기준을 확인했습니다. 미출시 제품 보호 원칙에 따라 앱 화면 캡처 대신 기획 방향과 해결 구조 중심으로 기록합니다.',
     },
     links: [
       { label: '모아조 안내 (출시 전)', href: 'https://moajo.app' },

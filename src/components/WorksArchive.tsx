@@ -14,6 +14,7 @@ import {
   type ViewMode,
   type WorkCategory,
 } from '../data/studioPortfolio';
+import { MoajoConceptPoster } from './MoajoConceptPoster';
 
 interface WorksArchiveProps {
   onSelectProject: (project: StudioProject) => void;
@@ -51,52 +52,6 @@ function CurtainReveal({
       >
         {children}
       </motion.div>
-    </div>
-  );
-}
-
-function MoajoSpecPoster() {
-  return (
-    <div className="moajo-poster" role="img" aria-label="모아조 4플랫폼 v2.2 로컬 QA 검증 명세서 — 웹 35건, macOS 23건, 실행 가이드 오류 2건 발견">
-      <div className="moajo-poster-left">
-        <div>
-          <span className="moajo-poster-kicker">QA SPECIFICATION SHEET · v2.2 · PRE-RELEASE</span>
-          <h4 className="moajo-poster-title">MOAJO 4-PLATFORM QA</h4>
-          <p className="moajo-poster-sub">
-            유료 수집함 앱 출시 전 웹 · macOS · iOS 시뮬레이터 · Android 실기기(S20 FE) 크로스플랫폼 로컬 검증
-          </p>
-        </div>
-        <div className="moajo-poster-note">
-          CONFIDENTIALITY PROTOCOL — 미출시 제품 보호를 위해 화면 캡처 없이 검증 범위와 발견 이슈 명세만 기록
-        </div>
-      </div>
-
-      <div className="moajo-spec-grid">
-        <div className="moajo-spec-cell">
-          <span className="moajo-spec-platform">01 / WEB BROWSER</span>
-          <span className="moajo-spec-stat">35 ISSUES</span>
-          <span className="moajo-spec-desc">웹 플랫폼 기능·레이아웃·동기화 흐름 이슈 발견</span>
-        </div>
-        <div className="moajo-spec-cell">
-          <span className="moajo-spec-platform">02 / MACOS DESKTOP</span>
-          <span className="moajo-spec-stat">23 ISSUES</span>
-          <span className="moajo-spec-desc">데스크톱 빌드 로컬 폴더 연동 및 UI 결함 점검</span>
-        </div>
-        <div className="moajo-spec-cell">
-          <span className="moajo-spec-platform">03 / IOS SIMULATOR</span>
-          <span className="moajo-spec-stat">VERIFIED</span>
-          <span className="moajo-spec-desc">시뮬레이터 화면 대조 · Xcode 27.2 열림 오류 제보</span>
-        </div>
-        <div className="moajo-spec-cell">
-          <span className="moajo-spec-platform">04 / ANDROID S20 FE</span>
-          <span className="moajo-spec-stat">VERIFIED</span>
-          <span className="moajo-spec-desc">실기기 전송·수집 흐름 검증 및 이슈 문서화</span>
-        </div>
-        <div className="moajo-spec-footer">
-          <span>DOCS DEFECTS FOUND: +2</span>
-          <span>데스크톱 실행 옵션 누락 · Xcode 27.2 프로젝트 열림 오류</span>
-        </div>
-      </div>
     </div>
   );
 }
@@ -265,7 +220,7 @@ export function WorksArchive({ onSelectProject }: WorksArchiveProps) {
                   >
                     <CurtainReveal skipScrollGate={hasInteracted}>
                       {project.visualKind === 'moajo-poster' ? (
-                        <MoajoSpecPoster />
+                        <MoajoConceptPoster />
                       ) : project.visualKind === 'portrait-trio' ? (
                         <div className="gallery-trio-grid">
                           <div className="gallery-trio-primary">

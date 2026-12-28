@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { ProjectImage, StudioProject } from '../data/studioPortfolio';
+import { MoajoConceptPoster } from './MoajoConceptPoster';
 
 interface ProjectMonographProps {
   project: StudioProject | null;
@@ -151,44 +152,7 @@ export function ProjectMonograph({
                     ))}
                   </div>
                 ) : (
-                  <div className="moajo-poster">
-                    <div className="moajo-poster-left">
-                      <div>
-                        <span className="moajo-poster-kicker">
-                          QA SPECIFICATION · v2.2 · PRE-RELEASE
-                        </span>
-                        <h3 className="moajo-poster-title">MOAJO 4-PLATFORM QA</h3>
-                        <p className="moajo-poster-sub">
-                          출시 전 유료 수집함 앱의 웹·macOS·iOS 시뮬레이터·Android 실기기(S20 FE) 로컬 QA 검증 명세
-                        </p>
-                      </div>
-                      <div className="moajo-poster-note">
-                        미출시 제품 보호 원칙에 따라 앱 화면 캡처는 공개하지 않습니다.
-                      </div>
-                    </div>
-                    <div className="moajo-spec-grid">
-                      <div className="moajo-spec-cell">
-                        <span className="moajo-spec-platform">01 / WEB</span>
-                        <span className="moajo-spec-stat">35 ISSUES</span>
-                        <span className="moajo-spec-desc">웹 플랫폼 기능·레이아웃·동기화 점검</span>
-                      </div>
-                      <div className="moajo-spec-cell">
-                        <span className="moajo-spec-platform">02 / MACOS</span>
-                        <span className="moajo-spec-stat">23 ISSUES</span>
-                        <span className="moajo-spec-desc">데스크톱 로컬 폴더 수집 흐름 점검</span>
-                      </div>
-                      <div className="moajo-spec-cell">
-                        <span className="moajo-spec-platform">03 / IOS SIMULATOR</span>
-                        <span className="moajo-spec-stat">VERIFIED</span>
-                        <span className="moajo-spec-desc">Xcode 27.2 프로젝트 열림 오류 발견</span>
-                      </div>
-                      <div className="moajo-spec-cell">
-                        <span className="moajo-spec-platform">04 / ANDROID S20 FE</span>
-                        <span className="moajo-spec-stat">VERIFIED</span>
-                        <span className="moajo-spec-desc">실기기 검증 및 데스크톱 실행 옵션 누락 제보</span>
-                      </div>
-                    </div>
-                  </div>
+                  <MoajoConceptPoster />
                 )}
               </div>
 
@@ -236,22 +200,22 @@ export function ProjectMonograph({
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">02 / REFRAME</span>
-                    가설 수정과 재정의
+                    <span className="monograph-stage-num">02 / DIRECTION</span>
+                    {project.id === 'moajo' ? '기획 방향과 핵심 판단' : '가설 수정과 재정의'}
                   </div>
                   <p className="monograph-stage-text">{project.stages.reframe}</p>
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">03 / WORKFLOW</span>
-                    실행 워크플로우
+                    <span className="monograph-stage-num">03 / ARCHITECTURE</span>
+                    {project.id === 'moajo' ? '해결 구조' : '실행 워크플로우'}
                   </div>
                   <p className="monograph-stage-text">{project.stages.workflow}</p>
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
                     <span className="monograph-stage-num">04 / RESULTS</span>
-                    수치와 결과
+                    {project.id === 'moajo' ? '검증과 출시 준비' : '수치와 결과'}
                   </div>
                   <p className="monograph-stage-text">{project.stages.results}</p>
                 </div>
