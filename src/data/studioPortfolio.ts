@@ -642,6 +642,10 @@ export const TOOL_CATEGORIES: ToolCategoryRow[] = [
     tools: ['Claude (Claude Code)', 'ChatGPT (Codex)', 'Gemini', 'Antigravity', 'Whisper'],
   },
   {
+    category: 'AI 브라우저',
+    tools: ['Aside', 'ego lite'],
+  },
+  {
     category: 'AI 이미지 · 영상 · 음성',
     tools: ['Midjourney', 'FLUX', 'Kling', 'Higgsfield', 'ElevenLabs', 'Fish Audio'],
   },

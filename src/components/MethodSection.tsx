@@ -34,12 +34,12 @@ export function MethodSection() {
             ))}
           </div>
 
-          {/* 4-Row Categorized Tools & Transparency Strip */}
+          {/* Categorized Tools & Transparency Strip */}
           <div className="method-summary-strip">
             <div className="method-summary-head">
               <span className="method-summary-label">TOOLS · 사용 도구</span>
               <span className="mono" style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>
-                04 CATEGORIES
+                {String(TOOL_CATEGORIES.length).padStart(2, '0')} CATEGORIES
               </span>
             </div>
 
