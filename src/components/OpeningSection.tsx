@@ -58,13 +58,8 @@ export function OpeningSection() {
                 <span className="about-name-en">Minwoo Bae</span>
               </h2>
               <p className="about-trajectory">
-                건축공학
-                <span className="about-trajectory-arrow" aria-hidden="true">→</span>
-                육군 공병 중위
-                <span className="about-trajectory-arrow" aria-hidden="true">→</span>
-                공간정보 IT 사무직
-                <span className="about-trajectory-arrow" aria-hidden="true">→</span>
-                <strong>AX · AI 마케터</strong>
+                <strong className="about-role-primary">AI 마케터 · 업무 시스템 설계자</strong>
+                <span className="about-role-sub">앱·웹·콘텐츠 기획 · 제작 · 자동화</span>
               </p>
               <a href={`mailto:${CONTACT_EMAIL}`} className="about-email-link">
                 <span>{CONTACT_EMAIL}</span>
@@ -75,20 +70,25 @@ export function OpeningSection() {
 
           <div className="about-main">
             <p className="about-lead-paragraph">
-              건축공학을 전공하고 육군 공병 장교(ROTC, 중위 전역)로 복무한 뒤, 디지털트윈·공간정보 IT 기업(에이에스티홀딩스
-              DT공공2팀)에서 사무 업무를 수행하며 조직의 문서 흐름과 프로세스를 익혔습니다. 2024년 5월부터는 콘텐츠
-              마케팅과 AI 업무 자동화를 직접 운영하며, 유튜브 4개 채널·멀티채널 맛집 아카이브·SEO/AEO/GEO 웹사이트·모바일
-              앱 공동 개발·출시와 QA까지 <strong>문제가 있는 현장에서 직접 부딪혀 구조로 풀어내는 일</strong>을 해 왔습니다.
+              서비스를 잘 만들어도 필요한 사람에게 닿지 않으면 쓰이지 않는다는 것을 직접 겪으며,{' '}
+              <strong>고객의 질문에서 출발해 콘텐츠·검색·제품 경험을 설계하는 마케터</strong>로 일해 왔습니다.
+              동시에 반복되는 제작과 검수를 손으로 버티지 않고,{' '}
+              <strong>AI·코드·작업 지침(SOP)으로 일하는 시스템 자체를 구축</strong>해 적은 인원으로도 높은 완성도와
+              속도를 만듭니다.
+            </p>
+            <p className="about-sub-paragraph">
+              건축공학·공병 장교·공간정보 IT 사무직에서 익힌 구조 설계와 프로세스 감각 위에, 앱·웹·유튜브·멀티채널의
+              마케팅과 AI 운영 시스템을 직접 세우고 있습니다.
             </p>
 
-            {/* 3-Column Architectural Attitude Hairline Grid */}
-            <div className="attitude-grid" aria-label="일하는 태도 3장면">
+            {/* 3-Column Architectural Identity Hairline Grid */}
+            <div className="attitude-grid" aria-label="마케터·시스템 설계자 핵심 정체성">
               {ATTITUDE_SCENES.map((scene) => (
                 <article key={scene.num} className="attitude-cell">
                   <div>
                     <div className="attitude-head">
                       <span className="attitude-num">{scene.num}</span>
-                      <span>{scene.context}</span>
+                      <span className="attitude-context">{scene.context}</span>
                     </div>
                     <h3 className="attitude-title">{scene.title}</h3>
                     <p className="attitude-body">{scene.body}</p>
