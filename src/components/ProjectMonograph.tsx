@@ -109,9 +109,21 @@ export function ProjectMonograph({
                   <span className="gallery-dot">/</span>
                   <span>{project.categoryCode}</span>
                 </div>
-                <h2 id="monograph-title" className="monograph-title">
-                  {project.title}
-                </h2>
+                <div className="monograph-title-row">
+                  <span className="project-logo-group project-logo-group--monograph">
+                    {project.logos.map((logo) => (
+                      <span
+                        key={logo.src}
+                        className={`project-logo-mark project-logo-mark--monograph project-logo-mark--${logo.fit}`}
+                      >
+                        <img src={logo.src} alt={logo.alt} width={38} height={38} />
+                      </span>
+                    ))}
+                  </span>
+                  <h2 id="monograph-title" className="monograph-title">
+                    {project.title}
+                  </h2>
+                </div>
                 <p className="monograph-subtitle">{project.subtitle}</p>
 
                 <div className="monograph-metrics-bar">

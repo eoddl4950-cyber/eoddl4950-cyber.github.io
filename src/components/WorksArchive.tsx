@@ -311,7 +311,19 @@ export function WorksArchive({ onSelectProject }: WorksArchiveProps) {
                       </div>
 
                       <div className="gallery-line-2">
-                        <h3 className="gallery-title">{project.title}</h3>
+                        <div className="gallery-title-group">
+                          <span className="project-logo-group project-logo-group--gallery">
+                            {project.logos.map((logo) => (
+                              <span
+                                key={logo.src}
+                                className={`project-logo-mark project-logo-mark--gallery project-logo-mark--${logo.fit}`}
+                              >
+                                <img src={logo.src} alt={logo.alt} width={30} height={30} />
+                              </span>
+                            ))}
+                          </span>
+                          <h3 className="gallery-title">{project.title}</h3>
+                        </div>
                         <span className="gallery-key-metric">{project.headlineMetric}</span>
                       </div>
 
@@ -351,8 +363,22 @@ export function WorksArchive({ onSelectProject }: WorksArchiveProps) {
                 >
                   <span className="index-col-num">{project.num}</span>
                   <span className="index-col-title">
-                    {project.title}
-                    <span className="index-col-sub">{project.subtitle}</span>
+                    <span className="index-title-row">
+                      <span className="project-logo-group project-logo-group--list">
+                        {project.logos.map((logo) => (
+                          <span
+                            key={logo.src}
+                            className={`project-logo-mark project-logo-mark--list project-logo-mark--${logo.fit}`}
+                          >
+                            <img src={logo.src} alt={logo.alt} width={26} height={26} />
+                          </span>
+                        ))}
+                      </span>
+                      <span className="index-title-text">
+                        <span className="index-title-main">{project.title}</span>
+                        <span className="index-col-sub">{project.subtitle}</span>
+                      </span>
+                    </span>
                   </span>
                   <span className="index-col-summary">{project.oneLineInsight}</span>
                   <span className="index-col-metric">{project.headlineMetric}</span>

@@ -841,10 +841,76 @@ div[id] {
 .gallery-line-2 {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
+  gap: 10px 16px;
   margin-bottom: 8px;
+}
+
+.gallery-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Official Brand / Channel Square Marks (Architectural Hairline Frames) */
+.project-logo-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.project-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--rule-light);
+  background: var(--bg-white);
+  overflow: hidden;
+}
+
+.project-logo-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.project-logo-mark--cover img {
+  object-fit: cover;
+}
+
+.project-logo-mark--contain img {
+  object-fit: contain;
+}
+
+.project-logo-mark--gallery {
+  width: 30px;
+  height: 30px;
+}
+
+.project-logo-mark--gallery.project-logo-mark--contain {
+  padding: 4px;
+}
+
+.project-logo-mark--list {
+  width: 26px;
+  height: 26px;
+}
+
+.project-logo-mark--list.project-logo-mark--contain {
+  padding: 3px;
+}
+
+.project-logo-mark--monograph {
+  width: 38px;
+  height: 38px;
+}
+
+.project-logo-mark--monograph.project-logo-mark--contain {
+  padding: 5px;
 }
 
 .gallery-title {
@@ -885,7 +951,7 @@ div[id] {
 .index-table-head,
 .index-row {
   display: grid;
-  grid-template-columns: 56px minmax(180px, 1.15fr) minmax(240px, 2fr) minmax(140px, 0.9fr) minmax(130px, 0.85fr) 36px;
+  grid-template-columns: 56px minmax(220px, 1.32fr) minmax(240px, 1.9fr) minmax(140px, 0.85fr) minmax(130px, 0.8fr) 36px;
   gap: 16px 20px;
   align-items: baseline;
 }
@@ -928,12 +994,32 @@ div[id] {
   color: var(--ink);
 }
 
+.index-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.project-logo-group--list {
+  margin-top: 2px;
+}
+
+.index-title-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.index-title-main {
+  line-height: 1.3;
+}
+
 .index-col-sub {
   display: block;
   font-size: 12.5px;
   font-weight: 400;
   color: var(--ink-muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .index-col-summary {
@@ -1075,8 +1161,15 @@ div[id] {
   border-bottom: 1px solid var(--rule-light);
 }
 
+.monograph-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
 .monograph-title {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: clamp(28px, 3.6vw, 44px);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -1806,6 +1899,17 @@ div[id] {
   .loop-cell {
     border-right: 0;
     grid-column: span 1 !important;
+  }
+
+  .monograph-title-row {
+    gap: 10px;
+  }
+  .project-logo-mark--monograph {
+    width: 32px;
+    height: 32px;
+  }
+  .project-logo-mark--monograph.project-logo-mark--contain {
+    padding: 4px;
   }
 
   .career-row,

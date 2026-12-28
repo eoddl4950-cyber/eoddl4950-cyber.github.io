@@ -24,6 +24,12 @@ export interface ProjectImage {
   caption: string;
 }
 
+export interface ProjectLogo {
+  src: string;
+  alt: string;
+  fit: 'cover' | 'contain';
+}
+
 export interface ProjectLink {
   label: string;
   href: string;
@@ -55,6 +61,7 @@ export interface StudioProject {
     | 'portrait-trio'
     | 'portrait-cover'
     | 'landscape-cover';
+  logos: ProjectLogo[];
   images: ProjectImage[];
   previewImage?: string;
   metrics: ProjectMetricItem[];
@@ -157,6 +164,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       '지도 기반 여행 동행 앱의 기획·개발·UI/UX·실기기 QA·iOS App Store 출시 및 Android 검증까지 전 과정을 공동 수행했습니다.',
     layoutHint: 'wide-left',
     visualKind: 'wide-plate',
+    logos: [
+      {
+        src: './images/logos/travelsocial.png',
+        alt: '트래블소셜 공식 앱 아이콘',
+        fit: 'cover',
+      },
+    ],
     images: [
       {
         src: './images/travelsocial-app.jpg',
@@ -201,6 +215,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       '앱 기능 홍보 대신 여행자가 저장·공유하고 싶은 인스타 매거진 v3, 사전 모집 광고 영상, 스레드 공식 화법으로 초기 유입 구조를 전담 설계했습니다.',
     layoutHint: 'portrait-right',
     visualKind: 'portrait-cover',
+    logos: [
+      {
+        src: './images/logos/travelsocial.png',
+        alt: '트래블소셜 공식 브랜드 로고',
+        fit: 'cover',
+      },
+    ],
     images: [
       {
         src: './images/travelsocial-sapporo.jpg',
@@ -244,6 +265,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     oneLineInsight: '도입부 A/B 테스트 실패를 인정하고 16번째 시안(v16)에서 소재·호흡·음성 검증을 전면 재설계했습니다.',
     layoutHint: 'wide-left',
     visualKind: 'wide-contain',
+    logos: [
+      {
+        src: './images/logos/ssul.png',
+        alt: '썰정집 유튜브 채널 공식 로고',
+        fit: 'cover',
+      },
+    ],
     images: [
       {
         src: './images/ssul-comparison.jpg',
@@ -286,6 +314,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     oneLineInsight: 'AI 선조사→메뉴별 질문으로 순서를 뒤집고, 코드 점검과 분리 AI 검수로 32개 매장 5채널 발행 체계를 만들었습니다.',
     layoutHint: 'portrait-right',
     visualKind: 'portrait-trio',
+    logos: [
+      {
+        src: './images/logos/miwoo.png',
+        alt: '미우 메모 공식 프로필 로고',
+        fit: 'cover',
+      },
+    ],
     images: [
       {
         src: './images/miwoo-musaek-carousel.jpg',
@@ -345,6 +380,18 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     oneLineInsight: 'SEO·AEO·GEO 이해를 바탕으로 AI 검색이 잘 읽고 추천하는 최적화 홈페이지를 구성하고, 고객 납품과 진단 화면을 개편했습니다.',
     layoutHint: 'wide-full',
     visualKind: 'wide-panorama',
+    logos: [
+      {
+        src: './images/logos/seedlit.svg',
+        alt: '씨드릿 공식 심볼 로고',
+        fit: 'contain',
+      },
+      {
+        src: './images/logos/cactus.png',
+        alt: '캑터스 커리 클럽 공식 로고',
+        fit: 'contain',
+      },
+    ],
     images: [
       {
         src: './images/cactus-curry-pc.jpg',
@@ -389,6 +436,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     oneLineInsight: '작성 AI와 검수 AI를 분리하고 Whisper 123개 전수 검사·공개 자료 우선 원칙으로 역사 환각을 통제했습니다.',
     layoutHint: 'landscape-half',
     visualKind: 'landscape-cover',
+    logos: [
+      {
+        src: './images/logos/restoration.png',
+        alt: '이름 없는 복원실 유튜브 채널 공식 로고',
+        fit: 'cover',
+      },
+    ],
     images: [
       {
         src: './images/restoration-frames.jpg',
@@ -434,6 +488,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     oneLineInsight: '첫 편 43컷 전면 재작업 이후 그림 생성 전 컷 표 검수를 신설하고, FLUX 흑백에서 기준 얼굴 컬러 재구성으로 고도화했습니다.',
     layoutHint: 'landscape-half',
     visualKind: 'landscape-cover',
+    logos: [
+      {
+        src: './images/logos/anime.png',
+        alt: '애니 인물록 유튜브 채널 공식 로고',
+        fit: 'cover',
+      },
+    ],
     images: [
       {
         src: './images/anime-before-after.jpg',
