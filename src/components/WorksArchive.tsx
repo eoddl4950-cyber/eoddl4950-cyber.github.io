@@ -145,7 +145,7 @@ export function WorksArchive({ onSelectProject, onOpenArchive }: WorksArchivePro
               선택된 프로젝트
             </h2>
             <p className="section-subtitle">
-              각 작품을 클릭하면 핵심 지표, 문제·실행·결과 3단계 서사와 직접 확인할 수 있는 공개 링크가 열립니다.
+              각 작품을 클릭하면 핵심 지표, 문제와 판단·실행과 방식·결과와 한계 3단계 서사와 직접 확인할 수 있는 공개 링크가 열립니다.
             </p>
           </div>
           <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
@@ -368,7 +368,7 @@ export function WorksArchive({ onSelectProject, onOpenArchive }: WorksArchivePro
               <div className="index-table-head" aria-hidden="true">
                 <span>NO.</span>
                 <span>프로젝트</span>
-                <span>핵심 문제 해결 (AX · 마케팅)</span>
+                <span>핵심 문제와 판단 (AX · 마케팅)</span>
                 <span>핵심 지표</span>
                 <span>역할</span>
                 <span style={{ textAlign: 'right' }}>↗</span>

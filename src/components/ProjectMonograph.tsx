@@ -9,6 +9,15 @@ interface ProjectMonographProps {
   onNavigate: (project: StudioProject) => void;
 }
 
+function renderStageCopy(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((segment, index) => {
+    if (segment.startsWith('**') && segment.endsWith('**')) {
+      return <strong key={index}>{segment.slice(2, -2)}</strong>;
+    }
+    return segment;
+  });
+}
+
 export function ProjectMonograph({
   project,
   allProjects,
@@ -179,24 +188,30 @@ export function ProjectMonograph({
               <div className="monograph-stages">
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">01 / PROBLEM &amp; PLAN</span>
-                    문제와 기획
+                    <span className="monograph-stage-num">PROBLEM &amp; DECISION</span>
+                    01 문제와 판단
                   </div>
-                  <p className="monograph-stage-text">{project.stages.problemAndPlan}</p>
+                  <p className="monograph-stage-text">
+                    {renderStageCopy(project.stages.problemAndPlan)}
+                  </p>
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">02 / EXECUTION</span>
-                    실행과 방식
+                    <span className="monograph-stage-num">EXECUTION</span>
+                    02 실행과 방식
                   </div>
-                  <p className="monograph-stage-text">{project.stages.execution}</p>
+                  <p className="monograph-stage-text">
+                    {renderStageCopy(project.stages.execution)}
+                  </p>
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">03 / OUTCOME &amp; INSIGHT</span>
-                    결과와 인사이트
+                    <span className="monograph-stage-num">OUTCOME &amp; LIMITS</span>
+                    03 결과와 한계
                   </div>
-                  <p className="monograph-stage-text">{project.stages.outcomeAndInsight}</p>
+                  <p className="monograph-stage-text">
+                    {renderStageCopy(project.stages.outcomeAndInsight)}
+                  </p>
                 </div>
               </div>
 

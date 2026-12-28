@@ -1351,6 +1351,11 @@ div[id] {
   color: var(--ink-secondary);
 }
 
+.monograph-stage-text strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
 /* Monograph Links & Prev/Next Footer */
 .monograph-links {
   margin-top: 28px;
