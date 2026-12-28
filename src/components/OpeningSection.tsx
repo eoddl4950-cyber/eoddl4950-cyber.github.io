@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ATTITUDE_SCENES, HERO_METRICS } from '../data/studioPortfolio';
+import { ATTITUDE_SCENES, CONTACT_EMAIL, HERO_METRICS } from '../data/studioPortfolio';
 
 const HERO_LINES = [
   '맡은 일을 먼저 손으로 해 보며 병목을 찾고,',
@@ -66,6 +66,10 @@ export function OpeningSection() {
                 <span className="about-trajectory-arrow" aria-hidden="true">→</span>
                 <strong>AX · AI 마케터</strong>
               </p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="about-email-link">
+                <span>{CONTACT_EMAIL}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </aside>
 

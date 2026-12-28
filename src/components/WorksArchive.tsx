@@ -123,7 +123,7 @@ export function WorksArchive({ onSelectProject }: WorksArchiveProps) {
               선택된 프로젝트
             </h2>
             <p className="section-subtitle">
-              각 작품을 클릭하면 본인 담당 범위, 마케터·AX 관점 요약, 5단계 서사와 검증 링크가 담긴 모노그래프 시트가 열립니다.
+              각 작품을 클릭하면 핵심 지표, 문제·실행·결과 3단계 서사와 직접 확인할 수 있는 공개 링크가 열립니다.
             </p>
           </div>
           <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>

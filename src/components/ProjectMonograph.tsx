@@ -151,75 +151,40 @@ export function ProjectMonograph({
                 </div>
               </div>
 
-              {/* Explicit Ownership vs Collaboration Metadata Grid */}
-              <div className="monograph-dual-grid" aria-label="담당 및 협업 범위">
-                <div className="monograph-dual-cell">
-                  <div className="monograph-dual-label">
-                    <span className="monograph-dual-label-accent" aria-hidden="true" />
-                    <span>{project.roleSplit.mineLabel}</span>
-                  </div>
-                  <p className="monograph-dual-text">{project.roleSplit.mine}</p>
+              {/* Concise 1-Line Role & Period Metadata Bar */}
+              <div className="monograph-meta-strip">
+                <div className="monograph-meta-role">
+                  <span className="monograph-meta-key">역할</span>
+                  <span className="monograph-meta-val">{project.roleLine}</span>
                 </div>
-                <div className="monograph-dual-cell">
-                  <div className="monograph-dual-label">
-                    <span>{project.roleSplit.partnerLabel}</span>
-                  </div>
-                  <p className="monograph-dual-text">{project.roleSplit.partner}</p>
+                <div className="monograph-meta-period">
+                  <span className="monograph-meta-key">기간</span>
+                  <span className="monograph-meta-val mono">{project.period}</span>
                 </div>
               </div>
 
-              {/* Marketer Perspective + AX Perspective Side-by-Side */}
-              <div className="monograph-dual-grid" aria-label="마케터 및 AX 관점 요약">
-                <div className="monograph-dual-cell">
-                  <div className="monograph-dual-label">
-                    <span>MARKETER VIEW · 마케터 관점 요약</span>
-                  </div>
-                  <p className="monograph-dual-text">{project.marketerAngle}</p>
-                </div>
-                <div className="monograph-dual-cell">
-                  <div className="monograph-dual-label">
-                    <span>AX VIEW · AX 시스템 관점 요약</span>
-                  </div>
-                  <p className="monograph-dual-text">{project.axAngle}</p>
-                </div>
-              </div>
-
-              {/* 5-Stage Narrative */}
+              {/* Crisp 3-Stage Case Study */}
               <div className="monograph-stages">
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">01 / BACKGROUND</span>
-                    배경과 문제
+                    <span className="monograph-stage-num">01 / PROBLEM &amp; PLAN</span>
+                    문제와 기획
                   </div>
-                  <p className="monograph-stage-text">{project.stages.background}</p>
+                  <p className="monograph-stage-text">{project.stages.problemAndPlan}</p>
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">02 / REFRAME</span>
-                    가설 수정과 재정의
+                    <span className="monograph-stage-num">02 / EXECUTION</span>
+                    실행과 방식
                   </div>
-                  <p className="monograph-stage-text">{project.stages.reframe}</p>
+                  <p className="monograph-stage-text">{project.stages.execution}</p>
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">03 / WORKFLOW</span>
-                    실행 워크플로우
+                    <span className="monograph-stage-num">03 / OUTCOME &amp; INSIGHT</span>
+                    결과와 인사이트
                   </div>
-                  <p className="monograph-stage-text">{project.stages.workflow}</p>
-                </div>
-                <div className="monograph-stage-row">
-                  <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">04 / RESULTS</span>
-                    수치와 결과
-                  </div>
-                  <p className="monograph-stage-text">{project.stages.results}</p>
-                </div>
-                <div className="monograph-stage-row">
-                  <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">05 / RETROSPECT</span>
-                    회고와 기준
-                  </div>
-                  <p className="monograph-stage-text">{project.stages.retrospect}</p>
+                  <p className="monograph-stage-text">{project.stages.outcomeAndInsight}</p>
                 </div>
               </div>
 

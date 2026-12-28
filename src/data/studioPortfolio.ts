@@ -1,6 +1,7 @@
 export type WorkCategory = 'all' | 'ax' | 'marketing' | 'product';
-export type DecisionStatus = 'all' | 'adopt' | 'pivot' | 'fix' | 'drop';
 export type ViewMode = 'gallery' | 'list';
+
+export const CONTACT_EMAIL = 'eoddl4950@gmail.com';
 
 export interface AttitudeScene {
   num: string;
@@ -43,12 +44,9 @@ export interface StudioProject {
   categories: Exclude<WorkCategory, 'all'>[];
   categoryCode: string;
   ownershipBadge: string;
-  isCollaborative: boolean;
+  roleLine: string;
   headlineMetric: string;
-  headlineMetricLabel: string;
   oneLineInsight: string;
-  marketerAngle: string;
-  axAngle: string;
   layoutHint: 'wide-left' | 'portrait-right' | 'wide-full' | 'landscape-half';
   visualKind:
     | 'wide-plate'
@@ -60,18 +58,10 @@ export interface StudioProject {
   images: ProjectImage[];
   previewImage?: string;
   metrics: ProjectMetricItem[];
-  roleSplit: {
-    mineLabel: string;
-    mine: string;
-    partnerLabel: string;
-    partner: string;
-  };
   stages: {
-    background: string;
-    reframe: string;
-    workflow: string;
-    results: string;
-    retrospect: string;
+    problemAndPlan: string;
+    execution: string;
+    outcomeAndInsight: string;
   };
   links: ProjectLink[];
 }
@@ -81,23 +71,6 @@ export interface LoopStep {
   title: string;
   code: string;
   rule: string;
-  evidenceTitle: string;
-  evidenceBody: string;
-}
-
-export interface TechDecision {
-  period: string;
-  experiment: string;
-  finding: string;
-  status: Exclude<DecisionStatus, 'all'>;
-  statusLabel: string;
-  outcome: string;
-}
-
-export interface ToolCheckRow {
-  stage: string;
-  tools: string;
-  humanCheck: string;
 }
 
 export interface CareerEntry {
@@ -173,15 +146,10 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     categories: ['product', 'ax'],
     categoryCode: '앱 기획·개발·출시 / QA',
     ownershipBadge: '공동 기획·개발·출시',
-    isCollaborative: true,
+    roleLine: '2인 팀 공동 기획·개발(AI 코딩 도구 활용 포함)·UI/UX 구현·실기기 QA·스토어 출시',
     headlineMetric: 'iOS 출시 · Android 검증',
-    headlineMetricLabel: '기획→개발→스토어 출시 공동 수행',
     oneLineInsight:
       '지도 기반 여행 동행 앱의 기획·개발·UI/UX·실기기 QA·iOS App Store 출시 및 Android 검증까지 전 과정을 공동 수행했습니다.',
-    marketerAngle:
-      '안드로이드 출시 전 마케팅·유입 전략을 수립하고, 타깃 여행자의 탐색·참여 동선에 맞춰 지도·동행 카드·오픈채팅 화면 흐름과 진입 장벽을 직접 구현·개선했습니다.',
-    axAngle:
-      '2인 팀으로 앱 기획부터 AI 코딩 도구를 활용한 기능·화면 개발, UI/UX 구현, 실기기 QA, iOS App Store(id6808584661) 출시 및 Android Play Console 검증까지 상용 모바일 앱 배포 전 과정을 직접 수행했습니다.',
     layoutHint: 'wide-left',
     visualKind: 'wide-plate',
     images: [
@@ -199,23 +167,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       { value: 'Android 검증', label: '실기기 QA·Play Console 배포 점검' },
       { value: '기획→개발→출시', label: '기능·UI/UX 직접 구현 및 출시 전략' },
     ],
-    roleSplit: {
-      mineLabel: '본인 수행 범위',
-      mine: '앱 기획·기능 및 화면 개발(AI 코딩 도구 활용 포함)·UI/UX 구현·실기기 QA·iOS App Store 출시 및 Android Play Console 검증·출시 전 마케팅 전략 수립',
-      partnerLabel: '운영 형태',
-      partner: '2인 팀 공동 기획·개발·출시 (기획·기능 구현·화면 개발·실기기 QA·스토어 출시 전 과정 공동 수행)',
-    },
     stages: {
-      background:
-        '혼자 떠나는 여행자가 현지에서 식사·액티비티·택시 이동을 함께할 동행을 찾으려 해도, 기존 커뮤니티는 시간·장소·인원이 흩어져 있어 즉시 만나기 어려웠습니다.',
-      reframe:
-        '게시판 목록 중심이 아니라 지도 위 핀으로 장소·시간·예산·인원을 한눈에 확인하고, 동행 상세 카드에서 바로 참여·오픈채팅으로 이어지는 제품 구조로 기획하고 직접 구현했습니다.',
-      workflow:
-        '2인 팀으로 기획부터 기능·화면 개발(AI 코딩 도구 활용 포함), UI/UX 구현, 실기기 QA, iOS App Store 출시와 Android Play Console 검증, 출시 전 마케팅 전략 수립까지 전 과정을 공동으로 수행했습니다.',
-      results:
-        '공식 웹사이트(travelsocial.app)와 iOS App Store(id6808584661) 상용 앱 정식 출시를 완주했고, Android 실기기 검증과 출시 전 초기 유입 전략 기반을 함께 구축했습니다.',
-      retrospect:
-        '직접 기능과 화면을 개발하고 실기기 QA·사용자 흐름 점검까지 병행하며 기획 의도가 실제 배포 앱에 그대로 반영되게 만드는 속도를 체감했습니다. 제품 개발·출시와 마케팅 유입을 하나의 주기로 묶어 설계하는 기준을 다졌습니다.',
+      problemAndPlan:
+        '혼자 떠나는 여행자가 현지에서 식사·액티비티·이동을 함께할 동행을 찾으려 해도 기존 커뮤니티는 시간·장소·인원이 흩어져 즉시 만나기 어려웠습니다. 게시판 목록 대신 지도 위 핀으로 장소·시간·예산·인원을 한눈에 보고 상세 카드에서 바로 참여·오픈채팅으로 이어지는 제품 구조로 기획했습니다.',
+      execution:
+        '2인 팀으로 앱 기획부터 AI 코딩 도구를 활용한 기능·화면 개발, UI/UX 구현, 실기기 QA, iOS App Store 출시 및 Android Play Console 검증, 출시 전 마케팅 전략 수립까지 전 과정을 공동 수행했습니다.',
+      outcomeAndInsight:
+        '공식 웹사이트(travelsocial.app)와 iOS App Store(id6808584661) 정식 출시를 완주했고 Android 실기기 검증과 초기 유입 기반을 함께 구축했습니다. 직접 구현과 실기기 QA를 병행하며 제품 개발·출시와 마케팅 동선을 하나의 주기로 묶어 설계하는 기준을 다졌습니다.',
     },
     links: [
       { label: '공식 웹사이트', href: 'https://travelsocial.app' },
@@ -227,20 +185,15 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     num: '02',
     title: '트래블소셜 · 매거진 v3 & 스레드',
     englishTitle: 'TRAVEL SOCIAL · CONTENT GROWTH',
-    subtitle: '인스타 매거진 v3(01~59호) · 스레드 공식 화법(29건)',
+    subtitle: '인스타 매거진 v3(01~59호) · 사전 모집 광고 영상 · 스레드(29건)',
     period: '2025—2026',
     categories: ['marketing', 'ax'],
     categoryCode: '콘텐츠 마케팅 / AX 제작',
     ownershipBadge: '마케팅·콘텐츠 전담',
-    isCollaborative: true,
+    roleLine: '인스타 매거진 v3 기획·제작, 사전 모집 SNS 광고 영상 제작·홍보, 스레드 공식 계정 운영',
     headlineMetric: '01~59호 · 29건',
-    headlineMetricLabel: '매거진 v3 초안 · 스레드 직접 운영',
     oneLineInsight:
-      '앱 기능 홍보 대신 여행자가 저장·공유하고 싶은 인스타 매거진 v3와 스레드 공식 화법으로 초기 유입 구조를 전담 설계했습니다.',
-    marketerAngle:
-      '주제·표지·사진·훅·게시 주기를 직접 결정하며 매거진 v3 초안 01~59호(발행 보관 14편, 45호 삿포로편 직접 업로드)를 구축했고, 스레드 공식 계정 화법 정립·29건 운영과 더불어 사전 모집 광고 영상을 직접 제작해 SNS에서 홍보했습니다.',
-    axAngle:
-      '첫 화면 텍스트를 덜어내고 영상·훅을 강화하는 반복 개선 기준을 매거진 v3(캐러셀 + 나레이션 릴스) 제작 체계로 정리하고, 사전 모집 광고 영상 제작과 스레드 공식 화법 가이드로 일관된 발행 루틴을 만들었습니다.',
+      '앱 기능 홍보 대신 여행자가 저장·공유하고 싶은 인스타 매거진 v3, 사전 모집 광고 영상, 스레드 공식 화법으로 초기 유입 구조를 전담 설계했습니다.',
     layoutHint: 'portrait-right',
     visualKind: 'portrait-cover',
     images: [
@@ -255,26 +208,16 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     previewImage: './images/travelsocial-sapporo.jpg',
     metrics: [
       { value: '01~59호', label: '인스타 매거진 v3 초안 (발행 보관 14편)' },
-      { value: '45호 삿포로', label: '표지·훅 개선 후 직접 업로드' },
+      { value: '사전 모집 영상', label: 'SNS 홍보용 광고 영상 직접 제작·집행' },
       { value: '29건 운영', label: '스레드 공식 계정 시작·화법 정립 (~11/3)' },
     ],
-    roleSplit: {
-      mineLabel: '본인 수행 범위',
-      mine: '인스타 매거진 v3 전 과정(주제·표지·사진·훅·게시 주기 기획, 초안 01~59호·발행 보관 14편·45호 삿포로편 직접 업로드), 사전 모집 광고 영상 제작 및 SNS 홍보, 스레드 공식 계정 시작·화법 정립·직접 운영(11/3까지 29건 기록)',
-      partnerLabel: '운영 형태',
-      partner: '2인 팀 공동 개발·출시 앱의 공식 콘텐츠 마케팅·채널 운영 전담',
-    },
     stages: {
-      background:
-        '여행 동행 앱을 알릴 때 앱 기능 설명만 반복하면 광고처럼 지나치기 쉬워, 여행자가 먼저 저장하고 팔로우하고 싶어지는 공식 콘텐츠 채널과 화법이 필요했습니다.',
-      reframe:
-        '첫 화면에 텍스트를 빼곡히 채우던 기존 카드 구성을 과감히 버리고, 첫 장 텍스트를 줄이고 사진·영상·강한 훅을 전면에 세운 인스타 매거진 v3(캐러셀 + 나레이션 릴스)와 친근한 스레드 공식 화법으로 재정의했습니다.',
-      workflow:
-        '여행 시즌과 도시별 수요를 기준으로 주제·표지·사진·훅·게시 주기를 직접 결정했습니다. 매거진 v3 초안 01~59호를 제작·피드백하며 발행 보관 14편을 축적하고(45호 삿포로편 직접 업로드), 사전 모집 광고 영상을 직접 제작해 SNS에서 홍보했으며, 스레드 공식 계정을 열어 화법을 정립한 뒤 11월 3일까지 29건을 직접 게시했습니다.',
-      results:
-        '인스타그램(@travel_social.app) 매거진 v3, 사전 모집 SNS 홍보 영상, 스레드(@travel_social.app) 공식 채널의 제작 기준·화법·발행 체계를 구축해 앱 홍보와 여행 정보 유입을 자연스럽게 연결했습니다.',
-      retrospect:
-        '발행 체계와 화법 정립은 완수했으나 초기에 게시물별 저장·유입 전환 지표의 정기 추적 루틴이 부족했습니다. 이후 채널 운영에서는 제작과 동시에 지표 트래킹 단계를 필수 연결했습니다.',
+      problemAndPlan:
+        '앱 기능 설명만 반복하면 광고처럼 지나치기 쉬워 여행자가 먼저 저장하고 팔로우할 공식 채널과 화법이 필요했습니다. 첫 장 텍스트가 빽빽하던 기존 카드 구성을 버리고, 표지 텍스트를 덜어내며 사진·영상·강한 훅을 전면에 세운 매거진 v3와 친근한 스레드 화법으로 재정의했습니다.',
+      execution:
+        '여행 시즌과 도시 수요에 맞춰 주제·표지·훅·게시 주기를 직접 결정하며 매거진 v3 초안 01~59호·발행 보관 14편을 축적했습니다(45호 삿포로편 직접 업로드). 동시에 사전 모집 광고 영상을 직접 제작해 SNS에서 홍보하고, 스레드 공식 계정을 시작해 11월 3일까지 29건을 직접 운영했습니다.',
+      outcomeAndInsight:
+        '인스타그램(@travel_social.app) 매거진 v3, 사전 모집 홍보 영상, 스레드(@travel_social.app)까지 일관된 채널 운영 체계를 구축했습니다. 이후 채널에서는 발행 체계와 동시에 저장·유입 전환 지표 추적 루틴을 처음부터 함께 붙이는 기준으로 보완했습니다.',
     },
     links: [
       { label: '인스타그램 @travel_social.app', href: 'https://www.instagram.com/travel_social.app' },
@@ -291,14 +234,9 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     categories: ['ax', 'marketing'],
     categoryCode: 'AX / 마케팅',
     ownershipBadge: '단독 운영',
-    isCollaborative: false,
+    roleLine: '1인 단독 기획·A/B 실험·v16 포맷 재설계·자동 음성 선별 파이프라인·채널 운영',
     headlineMetric: '39.3% → 58.2%',
-    headlineMetricLabel: '계속 시청 비율 평균',
     oneLineInsight: '도입부 A/B 테스트 실패를 인정하고 16번째 시안(v16)에서 소재·호흡·음성 검증을 전면 재설계했습니다.',
-    marketerAngle:
-      'EP11~20 도입부 A/B 테스트(47.8% vs 45.8%)에서 한 줄 수정의 한계를 확인한 뒤, 감동 사연·흐린 실사풍·평균 23장면(2.7초 전환)·감정별 자막 색으로 전환해 계속 시청 39.3%→58.2%, 평균 시청 13초→22초, 누적 131,717회를 만들었습니다.',
-    axAngle:
-      '참고 채널 측정으로 초당 6.4자 발화 속도를 기준화하고, 대사마다 음성 3후보 생성 후 Whisper 자동 선별, 무음 환각 버그 수정, 원문 왜곡("집기 값 300") 검수 적발까지 제작·검수 파이프라인을 구축했습니다.',
     layoutHint: 'wide-left',
     visualKind: 'wide-contain',
     images: [
@@ -316,23 +254,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       { value: '13초 → 22초', label: '편당 평균 시청 시간' },
       { value: '135편 · 131,717회', label: '유튜브 누적 공개 및 조회수' },
     ],
-    roleSplit: {
-      mineLabel: '단독 수행 범위',
-      mine: '소재 선정, A/B 테스트 설계·판독, v16 포맷 재설계, 초당 6.4자 발화 기준 수립, Whisper 자동 선별·무음 환각 수정, Remotion/FFmpeg 조립, 대본 교차 검수 및 채널 예약 운영 전 과정',
-      partnerLabel: '운영 형태',
-      partner: '1인 단독 기획·제작·운영 (AI 코딩 도구로 파이프라인 스크립트 작성, 기준 수립과 최종 검수 직접 수행)',
-    },
     stages: {
-      background:
-        '초기 웹툰·일러스트 방식은 그림 6장 안팎을 돌려 쓰며 마스코트와 꾸밈 문구가 화면을 채웠고, 계속 시청 비율이 39%대에 머물러 시청자 이탈이 빨랐습니다.',
-      reframe:
-        '처음에는 도입부 문장만 고치면 된다고 보고 EP11~20 A/B 테스트를 진행했으나 새 도입부 47.8% vs 기존 45.8%로 차이가 크지 않았습니다(EP19 조회 8회 제외). 실패를 인정하고 길이와 그림체를 순차 변경하며 16번째 시안(v16)까지 실험해, 감동 사연 + 흐린 실사풍 + 평균 23장면(약 2.7초 전환) + 감정별 자막 색으로 포맷 전체를 재정의했습니다.',
-      workflow:
-        '참고 채널을 직접 측정해 초당 6.4자 발화 속도를 기준화했습니다. 대사 줄마다 음성 후보 3개를 생성해 Whisper 받아쓰기로 정확한 것만 자동 선별하고, 무음 구간에서 없는 말을 지어내는 Whisper 환각 버그를 잡아 말소리 구간만 재검사하도록 고쳤습니다. 별도 대본 검수에서는 원문에 없는 왜곡 표현("집기 값 300")을 적발해 출고 전에 차단했습니다.',
-      results:
-        'YouTube Studio 2026-12-23 기준(전환 전 89편 vs 후 38편, 조회 100회 미만 8편 제외) 계속 시청 비율 평균 39.3% → 58.2%, 편당 평균 시청 시간 13초 → 22초, 조회수 중앙값 1,026 → 1,111로 상승했습니다. 누적 135편 공개, 총 131,717회를 기록했습니다.',
-      retrospect:
-        '소재·화면·말투·음악을 함께 바꿔 개별 변수의 기여도를 분리하지 못한 점이 아쉬움으로 남았습니다. 다음 실험부터는 단일 변수 통제 조건을 먼저 기록하고 시작합니다.',
+      problemAndPlan:
+        '그림 6장을 돌려 쓰던 초기 웹툰·일러스트 포맷은 계속 시청 비율이 39%대에 머물렀습니다. EP11~20 도입부 A/B 테스트(47.8% vs 45.8%, EP19 제외)에서 한 줄 수정의 한계를 인정한 뒤, 16번째 시안(v16)까지 실험해 감동 사연 + 흐린 실사풍 + 평균 23장면(약 2.7초 전환) + 감정별 자막 색으로 포맷 전체를 재정의했습니다.',
+      execution:
+        '참고 채널 측정으로 초당 6.4자 발화 속도를 기준화하고, 대사마다 음성 3후보를 생성해 Whisper로 정확한 것만 자동 선별했습니다. 무음 구간 환각 버그를 잡아 말소리 구간만 재검사하도록 고쳤으며, 별도 대본 검수로 원문에 없는 왜곡 표현("집기 값 300")을 출고 전에 차단했습니다.',
+      outcomeAndInsight:
+        'YouTube Studio 2026-12-23 기준(전환 전 89편 vs 후 38편, 조회 100회 미만 8편 제외) 계속 시청 비율 39.3% → 58.2%, 평균 시청 시간 13초 → 22초, 누적 135편·131,717회를 기록했습니다. 여러 변수를 함께 바꿔 개별 기여도를 분리하지 못한 아쉬움을 계기로 다음 실험부터는 단일 변수 통제 조건을 먼저 기록합니다.',
     },
     links: [
       { label: '유튜브 @썰정집', href: 'https://www.youtube.com/@%EC%8D%B0%EC%A0%95%EC%A7%91' },
@@ -348,14 +276,9 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     categories: ['ax', 'marketing'],
     categoryCode: 'AX / 마케팅',
     ownershipBadge: '단독 운영',
-    isCollaborative: false,
+    roleLine: '1인 단독 방문 촬영·질문 역전 워크플로우·코드/AI 이중 검수·5채널 발행 운영',
     headlineMetric: '32개 매장',
-    headlineMetricLabel: '1회 방문 → 최대 5채널 패키지',
     oneLineInsight: 'AI 선조사→메뉴별 질문으로 순서를 뒤집고, 코드 점검과 분리 AI 검수로 32개 매장 5채널 발행 체계를 만들었습니다.',
-    marketerAngle:
-      '블로그·인스타 캐러셀·릴스·틱톡·스레드까지 채널별 문법에 맞게 원소스 멀티유즈 패키지를 설계하고, 발행 전 네이버 검색 핵심어·제목 길이·중복 문장·근거 없는 가격을 자동 점검(blog_check.py)했습니다.',
-    axAngle:
-      '질문 순서를 역전(AI 선조사 → 주문 메뉴별 질문 → 본인 감상 입력)해 초안 밀도를 높이고, 성수 무색 원자료 35개→33파일 생성, 천향원 시청점 접수~임시저장 약 45분, 1차 코드 통과 후 2차 분리 AI 검수로 사실·사진 오류 3건을 적발했습니다.',
     layoutHint: 'portrait-right',
     visualKind: 'portrait-trio',
     images: [
@@ -387,23 +310,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       { value: '35개 → 33파일', label: '성수 무색 4채널 산출 (오류 3건 적발)' },
       { value: '약 45분', label: '천향원 시청점 접수~임시저장 (수정 4건 포함)' },
     ],
-    roleSplit: {
-      mineLabel: '단독 수행 범위',
-      mine: '직접 방문 촬영, AI 선조사·메뉴별 질문 설계, blog_check.py 검증 기준 정의, 2차 분리 AI 교차 검수, 네이버 블로그·인스타·틱톡·스레드 4~5채널 편집 및 최종 발행 전 과정',
-      partnerLabel: '운영 형태',
-      partner: '1인 단독 운영 (무거운 AI 봇 팀을 과감히 종료하고 작업 지침(SOP) 기반으로 단순화)',
-    },
     stages: {
-      background:
-        '직접 다녀온 가게를 블로그·캐러셀·릴스·스레드·틱톡에 따로 올리면 반복 공수가 지나치게 크고, AI에게 막연히 감상만 넘기면 가게 고유의 매력과 실제 주문 메뉴 디테일이 뭉개졌습니다.',
-      reframe:
-        '질문 순서를 반대로 뒤집었습니다. AI가 먼저 가게 정보와 메뉴 맥락을 조사한 뒤, 내가 실제로 주문한 메뉴별로 구체적 질문을 던지면 본인 감상과 점수를 답하는 구조로 바꿨습니다. 또한 관리 부담만 크던 AI 봇 팀 운영을 접고 작업 지침(SOP)과 검증 스크립트로 단순화했습니다.',
-      workflow:
-        '방문 원자료 수집 → AI 선조사 및 주문 메뉴별 질문 → 본인 맛·점수·재방문 의사 입력 → 최대 5채널 패키지 생성 → 1차 코드 자동 점검(blog_check.py: 네이버 검색 핵심어·제목 길이·중복 문장·근거 없는 가격·사진 분류·얼굴 가리기) → 2차 분리 AI 사실·사진 교차 검수 → 네이버 임시저장 후 본인 최종 발행 순으로 운영합니다.',
-      results:
-        '발리·국내 총 32개 매장 패키지를 제작·납품했습니다. 성수 ‘무색’은 사진·영상 35개로 33개 파일을 생성했고 1차 코드 통과 후 2차 분리 AI 검수에서 사실·사진 설명 오류 3건을 적발했습니다. ‘천향원 시청점’은 접수부터 검수 수정 4건 포함 첫 임시저장까지 약 45분이 걸렸으며, 9공탄(5개 플랫폼)·홍삼웰빙오리(4개 채널)를 실제 게시했습니다.',
-      retrospect:
-        '자동화 이전의 수작업 기준 시간을 미리 재 두지 않아 단축률(%)을 숫자로 제시하지 못한 점이 아쉽습니다. 이후 새 업무에서는 자동화 착수 전 소요 시간과 오류 건수부터 기록합니다.',
+      problemAndPlan:
+        '직접 다녀온 가게를 5개 채널에 따로 만들면 반복 공수가 크고, AI에 막연히 감상만 넘기면 가게별 디테일이 뭉개졌습니다. AI가 먼저 가게를 조사해 주문 메뉴별 질문을 던지면 본인 감상·점수를 답하는 역전 구조로 바꾸고, 무거운 AI 봇 팀을 과감히 종료해 작업 지침(SOP) 기반으로 단순화했습니다.',
+      execution:
+        '방문 원자료 정리 → AI 선조사·메뉴별 질문 → 본인 맛·점수 입력 → 최대 5채널 패키지 생성 → 1차 코드 자동 점검(blog_check.py: 검색 핵심어·제목 길이·중복 문장·근거 없는 가격·얼굴 가리기) → 2차 분리 AI 사실·사진 교차 검수 → 네이버 임시저장 후 최종 발행 순으로 운영합니다.',
+      outcomeAndInsight:
+        '발리·국내 32개 매장 패키지를 제작·납품했고, 성수 무색은 35개 원자료로 33파일을 뽑아 2차 AI 검수에서 오류 3건을 적발했으며 천향원 시청점은 접수~임시저장까지 약 45분이 걸렸습니다. 자동화 전 수작업 시간을 먼저 재 두지 못한 아쉬움을 교훈 삼아 새 업무에서는 착수 전 소요 시간과 오류 수부터 기록합니다.',
     },
     links: [
       { label: '네이버 블로그', href: 'https://blog.naver.com/miwooo_' },
@@ -422,14 +335,9 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     categories: ['ax', 'marketing', 'product'],
     categoryCode: 'SEO·AEO·GEO / 기획·납품',
     ownershipBadge: '공동 운영 · 본인 담당',
-    isCollaborative: true,
+    roleLine: 'SEO·AEO·GEO 최적화 홈페이지 구성, 캑터스 커리 클럽 납품, /ai-seo/ 진단·대시보드 개편',
     headlineMetric: 'SEO · AEO · GEO',
-    headlineMetricLabel: '최적화 홈페이지 구성 · 2026.12.22 납품',
     oneLineInsight: 'SEO·AEO·GEO 이해를 바탕으로 AI 검색이 잘 읽고 추천하는 최적화 홈페이지를 구성하고, 고객 납품과 진단 화면을 개편했습니다.',
-    marketerAngle:
-      'SEO·AEO·GEO(검색엔진·AI 답변엔진·생성형 검색 최적화) 구조로 가게 정보를 설계하고, 캑터스 커리 클럽의 브랜드 방향("카레를 핑계로 모이는 동네 클럽")과 사장님 눈높이의 /ai-seo/ 진단·대시보드 문구를 정비했습니다.',
-    axAngle:
-      '주요 고객 사례 캑터스 커리 클럽(cactuscurryclub.kr)의 기획·제작·관리 화면·도메인 연결(2026-12-22)을 납품하고, 기술적 지표를 비전문가 사장님이 바로 이해할 수 있는 진단 입력 흐름과 대시보드 구조로 개선했습니다.',
     layoutHint: 'wide-full',
     visualKind: 'wide-panorama',
     images: [
@@ -447,23 +355,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       { value: '2026.12.22', label: '캑터스 커리 클럽 납품·도메인 연결' },
       { value: '/ai-seo/', label: '진단 입력 화면·사장님 대시보드 개편' },
     ],
-    roleSplit: {
-      mineLabel: '본인 담당 범위',
-      mine: 'SEO·AEO·GEO 이해 기반 최적화 홈페이지 구성, 캑터스 커리 클럽 기획·브랜드 방향("카레를 핑계로 모이는 동네 클럽")·제작·관리 화면·도메인 연결, /ai-seo/ 진단 화면 개편, 사장님 눈높이 대시보드 개선, 무료 진단 운영',
-      partnerLabel: '협업 범위 (개발 파트너)',
-      partner: '백엔드 서버·결제·측정 및 글쓰기 엔진 개발 담당',
-    },
     stages: {
-      background:
-        '동네 가게는 포털 검색뿐 아니라 ChatGPT·Gemini 같은 AI 답변엔진과 생성형 검색에서 잘 읽히고 추천될 웹 구조가 부족했고, 사장님이 현재 상태를 이해할 수 있는 화면도 복잡했습니다.',
-      reframe:
-        '단순 예쁜 소개 페이지나 개발자 중심 지표 나열 대신, SEO·AEO·GEO 관점에서 가게의 정체성·메뉴·위치·맥락을 명확히 구조화한 홈페이지와 사장님 언어로 번역된 진단·대시보드 경험으로 재설계했습니다.',
-      workflow:
-        '백엔드·결제·측정/글쓰기 엔진은 개발 파트너가 담당하고, 본인은 SEO·AEO·GEO 최적화 홈페이지 구성과 주요 고객 캑터스 커리 클럽의 브랜드 방향("카레를 핑계로 모이는 동네 클럽") 기획·제작·관리 화면·도메인 연결을 수행했습니다. 동시에 /ai-seo/ 진단 입력 화면과 고객 대시보드를 사장님 눈높이로 개편했습니다.',
-      results:
-        '씨드릿 공식 서비스(seedlit.co)와 진단 화면(/ai-seo/)을 운영 중이며, 주요 고객 사례 캑터스 커리 클럽(cactuscurryclub.kr) 홈페이지를 2026년 12월 22일 납품 완료했습니다.',
-      retrospect:
-        '홈페이지 자동 제작 시제품도 직접 실험해 보았으나 실제 납품 품질과 브랜드 개성이 우선이라고 판단해 무리하게 자동화하지 않았습니다. 고객이 받는 최종 완성도를 기준으로 자동화 경계를 세웠습니다.',
+      problemAndPlan:
+        '동네 가게는 포털 검색뿐 아니라 ChatGPT·Gemini 같은 AI 답변엔진과 생성형 검색에서 잘 읽히고 추천될 웹 구조가 부족했고, 사장님이 현재 상태를 이해할 수 있는 진단 화면도 복잡했습니다. SEO·AEO·GEO 관점으로 가게 정체성·메뉴·맥락을 구조화한 홈페이지와 사장님 언어로 번역된 진단·대시보드로 방향을 잡았습니다.',
+      execution:
+        '백엔드·결제·측정/글쓰기 엔진은 개발 파트너가 맡고, 본인은 SEO·AEO·GEO 최적화 홈페이지 구성과 캑터스 커리 클럽("카레를 핑계로 모이는 동네 클럽") 기획·제작·관리 화면·도메인 연결을 수행했습니다. 동시에 /ai-seo/ 진단 입력 화면과 고객 대시보드를 사장님 눈높이로 개편했습니다.',
+      outcomeAndInsight:
+        '씨드릿 공식 서비스(seedlit.co)와 진단 화면(/ai-seo/)을 운영 중이며, 캑터스 커리 클럽(cactuscurryclub.kr) 홈페이지를 2026년 12월 22일 납품 완료했습니다. 자동 제작 시제품도 실험했으나 납품 완성도와 브랜드 개성이 우선이라고 판단해 무리하게 자동화하지 않는 기준을 세웠습니다.',
     },
     links: [
       { label: '씨드릿 seedlit.co', href: 'https://seedlit.co' },
@@ -481,14 +379,9 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     categories: ['ax', 'marketing'],
     categoryCode: 'AX / 환각 통제',
     ownershipBadge: '단독 운영',
-    isCollaborative: false,
+    roleLine: '1인 단독 원자료 조사·작성/검수 AI 분리·Whisper 전수 검증·저작권 선별·18편 운영',
     headlineMetric: '7+1건 · 123개',
-    headlineMetricLabel: '교차 검수 적발 · 음성 전수 검사',
     oneLineInsight: '작성 AI와 검수 AI를 분리하고 Whisper 123개 전수 검사·공개 자료 우선 원칙으로 역사 환각을 통제했습니다.',
-    marketerAngle:
-      '역사 인물 서사에서 시청자 신뢰를 무너뜨리는 사실 오류와 저작권 리스크를 원천 차단하고, 실제 동전·원문 기록·선별 스케치·타임라인을 구분한 시각 신뢰 구조를 설계했습니다.',
-    axAngle:
-      '작성 AI와 검수 AI를 완전히 분리해 뉴턴 편 1차 필수 수정 7건 + 재검수 1건을 적발했고, Whisper 음성 123개 전수 검사로 연기 지시문 낭독 2건을 제거했으며 AI 스케치 15장 중 5장만 선별했습니다.',
     layoutHint: 'landscape-half',
     visualKind: 'landscape-cover',
     images: [
@@ -506,23 +399,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       { value: '123개 전수', label: 'Whisper 음성 검사 (연기 지시문 2건 제거)' },
       { value: '18편', label: '유튜브 누적 공개 (출처 조건 문서화)' },
     ],
-    roleSplit: {
-      mineLabel: '단독 수행 범위',
-      mine: '원자료 조사, 작성·검수 AI 분리 파이프라인 설계, Whisper 음성 전수 검증, 공개 사진·문서 우선 선별 및 라이선스 점검, 영상 조립 및 18편 공개 운영',
-      partnerLabel: '운영 형태',
-      partner: '1인 단독 기획·AI 파이프라인 운영·사실 검수',
-    },
     stages: {
-      background:
-        '역사 인물 콘텐츠는 AI가 시기 오류나 근거 없는 직무 설명을 그럴듯하게 지어내는 환각과 인물 사진의 저작권·사용 조건 위반 위험이 가장 치명적입니다.',
-      reframe:
-        '초안을 쓴 AI에게 스스로 검토하게 두지 않고, 작성 AI와 검수 AI를 완전히 분리해 원문 기록과 문단별로 대조하는 아키텍처를 세웠습니다. 시각 자료도 공개 사진·문서를 최우선으로 쓰고 꼭 필요한 장면에만 AI 스케치를 넣는 하이브리드 기준을 적용했습니다.',
-      workflow:
-        '원자료 기반 대본 작성 → 분리 검수 AI의 문단별 원문 대조 → Whisper 음성 후보 전수 검사 → 공개 자료 우선·AI 스케치 선별(15장 중 5장) → 사진별 출처·사용 조건 확인(코넌 도일 편 조건 부적합 인물 사진 제외) 순으로 제작했습니다.',
-      results:
-        '뉴턴 편 1차 교차 검수에서 필수 수정 7건, 수정본 재검수에서 1건을 추가로 잡아냈습니다. 음성 후보 123개 전수 검사로 연기 지시문까지 그대로 읽은 2건을 제거했고, 총 18편을 공개했습니다.',
-      retrospect:
-        '사실 검증과 제작 안정성은 단단히 갖췄으나 채널 조회수 성장이 아직 숙제입니다. 다음 단계에서는 썸네일·제목 패키징과 초반 서사 훅 실험에 집중해야 합니다.',
+      problemAndPlan:
+        '역사 인물 영상은 AI가 시기 오류나 근거 없는 직무 설명을 그럴듯하게 지어내는 환각과 사진 저작권 위반 위험이 치명적입니다. 작성 AI와 검수 AI를 완전히 분리해 원문 기록과 문단별로 대조하고, 공개 사진·문서를 우선한 뒤 필요한 장면에만 AI 스케치를 쓰는 하이브리드 원칙을 세웠습니다.',
+      execution:
+        '원자료 기반 대본 작성 → 분리 검수 AI 문단 대조 → Whisper 음성 후보 전수 검사 → 공개 자료 우선 및 AI 스케치 선별(15장 중 5장) → 사진별 출처·사용 조건 점검(코넌 도일 편 부적합 사진 제외) 순으로 18편을 제작·공개했습니다.',
+      outcomeAndInsight:
+        '뉴턴 편 1차 검수에서 필수 수정 7건, 재검수에서 1건을 추가로 잡아냈고 음성 후보 123개 전수 검사로 연기 지시문 낭독 2건을 제거했습니다. 사실 검증과 제작 안정성은 확보했으나 조회수 성장이 숙제로 남아 썸네일·제목 패키징 실험이 다음 과제입니다.',
     },
     links: [
       {
@@ -541,14 +424,9 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     categories: ['ax', 'marketing'],
     categoryCode: 'AX / 공정 게이트',
     ownershipBadge: '단독 운영',
-    isCollaborative: false,
+    roleLine: '1인 단독 기획·컷 표 앞단 게이트 설계·기준 얼굴 컬러 파이프라인·17편 운영',
     headlineMetric: '19컷 → 43컷',
-    headlineMetricLabel: '재작업 후 컷 표 앞단 게이트 신설',
     oneLineInsight: '첫 편 43컷 전면 재작업 이후 그림 생성 전 컷 표 검수를 신설하고, FLUX 흑백에서 기준 얼굴 컬러 재구성으로 고도화했습니다.',
-    marketerAngle:
-      '원작 영상을 사용하지 않는 자체 비주얼 포맷을 정립하고, 인물 이름 선공개 형식 2편을 실전 테스트한 뒤 반응 데이터를 근거로 말미 공개 구조로 복귀했습니다.',
-    axAngle:
-      '그림 생성 전 대사·시간·구도를 점검하는 컷 표 게이트를 앞단에 신설하고, 10월 로컬 FLUX 흑백 실루엣→11월 기준 얼굴 컬러 재구성 전환, 주인공 없는 컷 얼굴 혼입 예외 규칙 문서화, 윈도우 PC 작업 분리까지 파이프라인을 고도화했습니다.',
     layoutHint: 'landscape-half',
     visualKind: 'landscape-cover',
     images: [
@@ -566,23 +444,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       { value: '흑백 → 컬러', label: 'FLUX 실루엣 → 기준 얼굴 컬러 전환' },
       { value: '17편', label: '원작 미사용 파이프라인 누적 공개' },
     ],
-    roleSplit: {
-      mineLabel: '단독 수행 범위',
-      mine: '인물 서사 기획, 컷 표 앞단 검수 게이트 설계, 기준 얼굴 기반 컬러 재구성 및 예외 컷 규칙 문서화, 윈도우 PC 분산 작업 구성, 이름 선공개 포맷 실험 및 17편 공개',
-      partnerLabel: '운영 형태',
-      partner: '1인 단독 기획·AI 파이프라인 운영',
-    },
     stages: {
-      background:
-        '원작 영상 클립을 쓰지 않고 AI 재구성 그림만으로 인물 서사 영상을 만들 때, 첫 편이 19컷뿐이라 화면 전환이 느슨해 완성 후 43컷으로 전면 재작업하는 비효율이 발생했습니다.',
-      reframe:
-        '후반 수정을 줄이려면 그림을 뽑기 전에 호흡을 확정해야 한다고 판단해, 대사·시간·구도를 먼저 검토하는 컷 표 게이트를 앞단에 신설했습니다. 11월 새 이미지 생성 기술을 검증한 뒤에는 로컬 FLUX 흑백 실루엣에서 기준 얼굴 기반 컬러 재구성으로 전환했습니다.',
-      workflow:
-        '컷 표(대사·시간·구도) 선검수 → 기준 얼굴 1장 확정 → 주인공 없는 컷에 얼굴이 끼어드는 혼입 오류 적발 및 예외 컷 분리 규칙 문서화 → 맥 메모리 한계를 넘기기 위한 윈도우 PC 작업 분리로 파이프라인을 안정화했습니다. 이름 선공개 2편을 테스트한 뒤 반응 데이터를 보고 말미 공개 형식으로 복귀했습니다.',
-      results:
-        '원작 영상을 사용하지 않는 컬러 재구성 제작 공정을 정립하고, 유튜브에 총 17편을 공개했습니다.',
-      retrospect:
-        '제작 공정의 일관성과 재작업 방지는 확보했으나 조회수 성장이 다음 과제입니다. 서사 훅과 썸네일·제목 패키징을 집중 보강할 계획입니다.',
+      problemAndPlan:
+        '원작 영상 없이 AI 재구성 그림만으로 인물 서사 영상을 만들 때 첫 편이 19컷뿐이라 완성 후 43컷으로 전면 재작업하는 낭비가 생겼습니다. 그림 생성 전 대사·시간·구도를 먼저 검토하는 컷 표 게이트를 앞단에 신설하고, 11월에는 로컬 FLUX 흑백 실루엣에서 기준 얼굴 기반 컬러 재구성으로 전환했습니다.',
+      execution:
+        '컷 표 선검수 → 기준 얼굴 1장 확정 → 주인공 없는 컷에 얼굴이 끼어드는 혼입 오류 적발 및 예외 컷 분리 규칙 문서화 → 맥 메모리 한계를 넘기기 위한 윈도우 PC 작업 분리로 공정을 안정화했습니다. 이름 선공개 2편을 실험한 뒤 반응 데이터를 보고 말미 공개 형식으로 복귀했습니다.',
+      outcomeAndInsight:
+        '원작 영상을 사용하지 않는 컬러 재구성 파이프라인을 정립해 총 17편을 공개했습니다. 공정 일관성과 재작업 방지는 확보했으나 조회수 성장이 다음 과제로 남아 서사 훅과 썸네일·제목 패키징을 집중 보강할 계획입니다.',
     },
     links: [
       {
@@ -616,160 +484,37 @@ export const AI_LOOP_STEPS: LoopStep[] = [
   {
     num: '01',
     title: '역할 분리',
-    code: 'SEPARATION OF DUTY',
+    code: 'SEPARATION',
     rule: 'AI가 할 일, 도구로 검사할 일, 사람이 정할 일을 먼저 나눕니다.',
-    evidenceTitle: '미우 메모 적용',
-    evidenceBody:
-      '가게 조사와 채널 초안은 AI, 사진 분류·얼굴 가리기·검색어 점검은 코드(blog_check.py), 맛·점수·최종 발행은 본인이 직접 판단합니다.',
   },
   {
     num: '02',
     title: '기준 문서화',
-    code: 'SOP SPECIFICATION',
+    code: 'SOP SPEC',
     rule: '작업 순서·말투·금지 규칙을 지침(SOP)으로 고정해 세션이 바뀌어도 같은 품질을 재현합니다.',
-    evidenceTitle: '4개 채널 전용 지침',
-    evidenceBody:
-      '썰정집·미우 메모·이름 없는 복원실·애니 인물록 모두 전용 작업 지침을 운영해 매 편 동일한 기준으로 생산합니다.',
   },
   {
     num: '03',
     title: '교차 검수',
-    code: 'SEPARATE CRITIC AI',
+    code: 'CRITIC AI',
     rule: '초안을 쓴 AI가 아닌 별도 AI가 원문 기록과 결과물을 문단별로 대조합니다.',
-    evidenceTitle: '복원실 뉴턴 편 · 미우 메모 무색',
-    evidenceBody:
-      '뉴턴 편에서 1차 필수 수정 7건 + 재검수 1건을 적발했고, 성수 무색에서는 1차 코드 통과 뒤 사실·사진 오류 3건을 추가로 잡아냈습니다.',
   },
   {
     num: '04',
     title: '자동 필터링',
-    code: 'ASR & RULE GATE',
+    code: 'ASR GATE',
     rule: '생성한 AI 음성을 Whisper로 다시 받아써 대본과 대조해 오독·누락·지시문 낭독을 제거합니다.',
-    evidenceTitle: '뉴턴 편 123개 · 썰정집 3후보',
-    evidenceBody:
-      '뉴턴 편 음성 123개 전수 검사로 연기 지시문 낭독 2건을 제거하고, 썰정집은 3후보 자동 선별과 무음 환각 필터링을 적용했습니다.',
   },
   {
     num: '05',
     title: '기준 수정',
-    code: 'UPSTREAM FEEDBACK',
+    code: 'UPSTREAM',
     rule: '완성본에서 나온 오류를 다음 편 앞단 공정과 지침에 즉시 반영해 같은 재작업을 막습니다.',
-    evidenceTitle: '애니 인물록 컷 표 게이트',
-    evidenceBody:
-      '첫 편 19컷→43컷 재작업 이후 그림 생성 전 컷 표 검수 단계를 신설하고, 주인공 없는 컷 얼굴 혼입 예외 규칙을 지침에 고정했습니다.',
   },
 ];
 
-export const DECISION_FILTERS: { id: DecisionStatus; label: string }[] = [
-  { id: 'all', label: '전체' },
-  { id: 'adopt', label: '도입' },
-  { id: 'pivot', label: '전환' },
-  { id: 'fix', label: '수정' },
-  { id: 'drop', label: '탈락' },
-];
-
-export const TECH_DECISIONS: TechDecision[] = [
-  {
-    period: '2026.09',
-    experiment: '무료 한국어 음성 AI 2종 비교',
-    finding: '같은 문장을 받아쓰기로 대조하니 한쪽은 대부분 다른 말로 오인식됨',
-    status: 'drop',
-    statusLabel: '탈락',
-    outcome: '무료 TTS 탈락, 제작 음성은 Gemini·Fish Audio 채택',
-  },
-  {
-    period: '2026.10',
-    experiment: '로컬 이미지 AI (FLUX)',
-    finding: '생성 비용 없이 다량 시안을 뽑아 선별 가능',
-    status: 'adopt',
-    statusLabel: '도입',
-    outcome: '애니 인물록 초기 흑백 실루엣·복원실 스케치 적용',
-  },
-  {
-    period: '2026.11.10',
-    experiment: '기준 인물 이미지 생성 (Codex)',
-    finding: '장면이 바뀌어도 한 편 안에서 동일 인물을 유지 가능',
-    status: 'pivot',
-    statusLabel: '전환',
-    outcome: '썰정집 고정 캐릭터 도입, 애니 인물록 컬러 재구성 전환',
-  },
-  {
-    period: '2026.11.13—26',
-    experiment: '무거운 AI 봇 팀 다수 운영 vs 작업 지침(SOP)',
-    finding: '인물록은 맥 메모리 한계, 미우 메모는 봇 없이 지침만으로 충분함 확인',
-    status: 'pivot',
-    statusLabel: '전환',
-    outcome: '미우 메모 AI 봇 팀 과감히 종료 후 SOP 단순화 · 인물록은 윈도우 PC 분리',
-  },
-  {
-    period: '2026.11.18',
-    experiment: 'Whisper 받아쓰기 무음 구간 검증',
-    finding: '소리가 없는 무음 구간에서 없는 말을 지어내는 환각 현상 확인',
-    status: 'fix',
-    statusLabel: '수정',
-    outcome: '말소리가 있는 구간만 골라 재검사하도록 검증 스크립트 수정',
-  },
-  {
-    period: '2026.11.19',
-    experiment: '흐린 실사풍 + 2~3초 장면 전환 (v16)',
-    finding: '감동 사연 전환과 결합 시 계속 시청 비율·평균 시청 시간 급상승',
-    status: 'adopt',
-    statusLabel: '도입',
-    outcome: '썰정집 표준 제작 포맷 채택 (39.3% → 58.2%)',
-  },
-  {
-    period: '2026.12.13',
-    experiment: '기준 그림 얼굴 일관성 검증',
-    finding: '얼굴을 가리지 않고도 한 편 안에서 일관된 표정 전달 확인',
-    status: 'adopt',
-    statusLabel: '도입',
-    outcome: '감동 사연 인물 얼굴 표정 연출 재도입',
-  },
-];
-
-export const TOOL_CHECK_ROWS: ToolCheckRow[] = [
-  {
-    stage: '조사·대본',
-    tools: 'Claude, ChatGPT (Codex)',
-    humanCheck: '원문에 실제로 있는 사실인지, 출처가 분명한지, 과장·왜곡 표현이 없는지',
-  },
-  {
-    stage: '이미지',
-    tools: 'Codex 이미지 생성, FLUX',
-    humanCheck: '동일 인물 유지 여부, 주인공 없는 컷 혼입 여부, 손·글자 어색함, 저작권 사용 조건',
-  },
-  {
-    stage: '음성',
-    tools: 'Gemini, Fish Audio',
-    humanCheck: '누락·반복 발화 여부, 연기 지시문 낭독 여부, 초당 발화 속도(6.4자 기준)',
-  },
-  {
-    stage: '자막·정확도',
-    tools: 'Whisper',
-    humanCheck: '대본과 실제 음성 일치 여부, 무음 구간 환각 제거, 감정별 자막 가독성',
-  },
-  {
-    stage: '영상 조립',
-    tools: 'Remotion, FFmpeg',
-    humanCheck: '장면 전환 호흡(2~3초), 자막 잘림, 화면 비율과 음량 균형',
-  },
-  {
-    stage: '직접 편집·웹',
-    tools: '프리미어 프로, 캡컷, AI 코딩 도구',
-    humanCheck: '최종 톤앤매너, SEO/AEO/GEO 구조, 모바일 가독성, 실기기 작동 여부',
-  },
-];
-
-export const RETROSPECT_POINTS = [
-  {
-    num: '01',
-    text: '애니 인물록과 이름 없는 복원실은 제작·검수 파이프라인은 갖췄지만, 채널 조회수 성장이 아직 숙제로 남아 있습니다.',
-  },
-  {
-    num: '02',
-    text: '미우 메모는 자동화 이전의 수작업 기준 시간을 측정해 두지 않아 단축률(%)을 숫자로 제시하지 못했습니다.',
-  },
-] as const;
+export const TOOL_STACK_LIST =
+  'Claude · ChatGPT(Codex) · Gemini · FLUX · Whisper · Remotion · FFmpeg · Premiere Pro · CapCut';
 
 export const CAREER_ENTRIES: CareerEntry[] = [
   {
