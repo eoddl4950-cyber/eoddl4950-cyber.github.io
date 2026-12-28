@@ -401,8 +401,8 @@ export function WorksArchive({ onSelectProject, onOpenArchive }: WorksArchivePro
               WORKS ARCHIVE / {ARCHIVE_WORKS.length} CREATIVE ASSETS
             </span>
             <p className="works-archive-cta-desc">
-              광고·브랜드 영상, 상세페이지·웹 콘셉트, 숏폼·캐러셀, 썸네일·브랜딩 원본 작업물을
-              전용 아카이브에서 바로 재생하고 스크롤해 볼 수 있습니다.
+              광고·홍보 영상, 상세페이지·웹, 숏폼·캐러셀, 썸네일 원본 작업물을 카테고리별
+              아카이브에서 바로 재생하고 원본 해상도로 스크롤해 볼 수 있습니다.
             </p>
           </div>
           <a

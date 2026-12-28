@@ -1,4 +1,53 @@
-export type ArchiveCategory = 'all' | 'video' | 'detail' | 'social' | 'branding';
+export type ArchiveCategoryKey = 'video' | 'detail' | 'social' | 'thumbnail';
+export type ArchiveCategory = 'all' | ArchiveCategoryKey;
+
+export interface ArchiveSectionMeta {
+  id: ArchiveCategoryKey;
+  code: string;
+  filterLabel: string;
+  jumpLabel: string;
+  sectionTitle: string;
+  description: string;
+}
+
+export const ARCHIVE_SECTIONS: ArchiveSectionMeta[] = [
+  {
+    id: 'video',
+    code: '01',
+    filterLabel: '광고·홍보 영상',
+    jumpLabel: '영상',
+    sectionTitle: '광고 · 홍보 영상',
+    description: '클릭하면 페이지 안에서 바로 재생되는 광고·홍보·소개 영상입니다.',
+  },
+  {
+    id: 'detail',
+    code: '02',
+    filterLabel: '상세페이지·웹',
+    jumpLabel: '상세·웹',
+    sectionTitle: '상세페이지 · 랜딩 · 웹',
+    description: '클릭하면 원본 해상도의 세로 스크롤 뷰어로 전체 페이지를 확인할 수 있습니다.',
+  },
+  {
+    id: 'social',
+    code: '03',
+    filterLabel: '숏폼·캐러셀',
+    jumpLabel: '숏폼·캐러셀',
+    sectionTitle: '숏폼 · 캐러셀 · 카드뉴스',
+    description: '릴스 완성본과 인스타그램·메타·카카오·당근 멀티 슬라이드 작업물입니다.',
+  },
+  {
+    id: 'thumbnail',
+    code: '04',
+    filterLabel: '썸네일',
+    jumpLabel: '썸네일',
+    sectionTitle: '썸네일',
+    description: '유튜브 본편 및 크몽 서비스 클릭률을 고려해 제작한 대표 썸네일입니다.',
+  },
+];
+
+export function getArchiveSectionMeta(category: ArchiveCategoryKey): ArchiveSectionMeta {
+  return ARCHIVE_SECTIONS.find((sec) => sec.id === category) ?? ARCHIVE_SECTIONS[0];
+}
 
 export type ArchiveViewerType = 'video' | 'detail-scroll' | 'slide-deck' | 'lightbox';
 
@@ -61,7 +110,7 @@ function makeSlides(
 
 export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   // =========================================================================
-  // 1. 광고·브랜드 영상 (12)
+  // 1. 광고 · 홍보 영상 (11)
   // =========================================================================
   {
     id: 'ts-ad-prelaunch',
@@ -283,49 +332,12 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
       hasAudio: true,
     },
   },
-  {
-    id: 'dot-of-dots-film',
-    num: '12',
-    category: 'video',
-    viewerType: 'video',
-    brand: '스튜디오 점점 (dot of dots)',
-    statusTag: '시네마틱 AI 시안',
-    title: '브랜드 필름 피날레 프리뷰 v3',
-    description: '먹물과 점의 확산을 AI 영상 생성·카메라 워킹으로 연결한 15.1초 무성 시네마틱 브랜드 필름 시안입니다.',
-    formatLabel: '9:16 · 15.1초 · 무성',
-    aspect: '9:16',
-    cover: { src: './archive/posters/dot-of-dots-film.jpg', width: 720, height: 1280 },
-    video: {
-      src: './archive/videos/dot-of-dots-film.mp4',
-      width: 720,
-      height: 1280,
-      durationSec: 15.1,
-      hasAudio: false,
-    },
-  },
-
   // =========================================================================
-  // 2. 상세페이지·웹 (10)
+  // 2. 상세페이지 · 랜딩 · 웹 (7)
   // =========================================================================
-  {
-    id: 'saemteo-yakgwa-detail',
-    num: '13',
-    category: 'detail',
-    viewerType: 'detail-scroll',
-    brand: '스튜디오 샘터',
-    statusTag: '콘셉트 작업',
-    title: '“한입 약과” 상세페이지 v2 (대표작)',
-    description: '상품의 장점이 구매 이유로 이어지도록 기획·카피·이미지 연출·정보 순서를 설계한 9단 상세페이지 콘셉트입니다.',
-    formatLabel: '세로 스크롤 · 9단',
-    aspect: '4:5',
-    cover: { src: './archive/details/saemteo-yakgwa/cover.jpg', width: 860, height: 1075 },
-    slices: makeSlices('./archive/details/saemteo-yakgwa', 9, 860, [
-      1720, 2220, 3000, 3000, 2910, 2650, 2920, 2750, 1450,
-    ]),
-  },
   {
     id: 'saemteo-web-dureoanda',
-    num: '14',
+    num: '12',
     category: 'detail',
     viewerType: 'detail-scroll',
     brand: '스튜디오 샘터',
@@ -341,7 +353,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'saemteo-web-damon',
-    num: '15',
+    num: '13',
     category: 'detail',
     viewerType: 'detail-scroll',
     brand: '스튜디오 샘터',
@@ -357,7 +369,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-kmong-map',
-    num: '16',
+    num: '14',
     category: 'detail',
     viewerType: 'detail-scroll',
     brand: '씨드릿',
@@ -373,7 +385,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-kmong-web',
-    num: '17',
+    num: '15',
     category: 'detail',
     viewerType: 'detail-scroll',
     brand: '씨드릿',
@@ -389,7 +401,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-kmong-aeo',
-    num: '18',
+    num: '16',
     category: 'detail',
     viewerType: 'detail-scroll',
     brand: '씨드릿',
@@ -405,7 +417,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'boheomdaum-remaster-landing',
-    num: '19',
+    num: '17',
     category: 'detail',
     viewerType: 'detail-scroll',
     brand: '보험다움',
@@ -423,24 +435,8 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
     ]),
   },
   {
-    id: 'boheomdaum-appeal-landing',
-    num: '20',
-    category: 'detail',
-    viewerType: 'detail-scroll',
-    brand: '보험다움',
-    statusTag: '실무 상세 디자인',
-    title: '보험다움 서비스 어필 상세 랜딩페이지',
-    description: '무료 필수 보험 가이드·전 보험사 비교표·A·B·C 맞춤 설계안·가입 후 대리 청구 지원 4단계 흐름을 정리한 상세페이지입니다.',
-    formatLabel: '세로 스크롤 · 25보드',
-    aspect: '4:5',
-    cover: { src: './archive/details/boheomdaum-appeal-landing/cover.jpg', width: 860, height: 1075 },
-    slices: makeSlices('./archive/details/boheomdaum-appeal-landing', 13, 860, [
-      2150, 2150, 2150, 2150, 2150, 2150, 2150, 2150, 2150, 2150, 2150, 2150, 1075,
-    ]),
-  },
-  {
     id: 'boheomdaum-ai-landing',
-    num: '21',
+    num: '18',
     category: 'detail',
     viewerType: 'detail-scroll',
     brand: '보험다움',
@@ -454,44 +450,13 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
       1529, 1529, 1529, 1529, 1529, 1529, 1529,
     ]),
   },
-  {
-    id: 'boheomroad-kakao-guide',
-    num: '22',
-    category: 'detail',
-    viewerType: 'slide-deck',
-    brand: '보험로드',
-    statusTag: '실무 안내 디자인',
-    title: '카카오채널 맞춤설계·보험금 청구 안내',
-    description: 'A·B·C 맞춤 설계 비교표와 실손·입원·수술 보험금 청구 필요 서류를 한눈에 볼 수 있게 제작한 채널 안내 카드입니다.',
-    formatLabel: '슬라이드 · 5장',
-    aspect: '4:5',
-    cover: { src: './archive/details/boheomroad-kakao-guide/slide-01.jpg', width: 900, height: 1125 },
-    slides: makeSlides(
-      './archive/details/boheomroad-kakao-guide',
-      'slide',
-      [
-        [900, 1125],
-        [900, 1125],
-        [900, 1125],
-        [900, 1083],
-        [900, 1083],
-      ],
-      [
-        '나에게 맞는 보험을 만드는 과정 (기준·투명 비교)',
-        'A·B·C 플랜별 맞춤 설계 구조 도식',
-        '동일 보장 기준 플랜별 총 납입 보험료 비교표',
-        '보험금 청구 필요 서류 안내 ① 기본·입원·수술·상해',
-        '보험금 청구 필요 서류 안내 ② 용종 제거·100만원 초과 진단서',
-      ]
-    ),
-  },
 
   // =========================================================================
-  // 3. 숏폼·캐러셀 (14)
+  // 3. 숏폼 · 캐러셀 · 카드뉴스 (13)
   // =========================================================================
   {
     id: 'miwoo-reel-musaek',
-    num: '23',
+    num: '19',
     category: 'social',
     viewerType: 'video',
     brand: '미우 메모',
@@ -511,7 +476,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-reel-jjimagi',
-    num: '24',
+    num: '20',
     category: 'social',
     viewerType: 'video',
     brand: '미우 메모',
@@ -531,7 +496,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-reel-sogongju',
-    num: '25',
+    num: '21',
     category: 'social',
     viewerType: 'video',
     brand: '미우 메모',
@@ -551,7 +516,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-carousel-musaek',
-    num: '26',
+    num: '22',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '미우 메모',
@@ -565,7 +530,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-carousel-9gongtan',
-    num: '27',
+    num: '23',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '미우 메모',
@@ -579,7 +544,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-carousel-jjimagi',
-    num: '28',
+    num: '24',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '미우 메모',
@@ -593,7 +558,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-carousel-hongsam',
-    num: '29',
+    num: '25',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '미우 메모',
@@ -607,7 +572,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-meta-card-01',
-    num: '30',
+    num: '26',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -621,7 +586,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-meta-card-02',
-    num: '31',
+    num: '27',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -635,7 +600,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-kakao-moment',
-    num: '32',
+    num: '28',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -668,7 +633,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-daangn-news',
-    num: '33',
+    num: '29',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -682,7 +647,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-daangn-profile',
-    num: '34',
+    num: '30',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -695,22 +660,8 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
     slides: makeSlides('./archive/social/seedlit-daangn-profile', 'slide', Array(7).fill([900, 1200])),
   },
   {
-    id: 'saemteo-daangn-carousel',
-    num: '35',
-    category: 'social',
-    viewerType: 'slide-deck',
-    brand: '스튜디오 샘터',
-    statusTag: '콘셉트·홍보 작업',
-    title: '당근 홍보 캐러셀 (7장)',
-    description: '릴스·롱폼·상세페이지·홈페이지 4가지 제작 범위와 작업 절차를 간결하게 정리한 지역 홍보 캐러셀입니다.',
-    formatLabel: '1:1 · 7장',
-    aspect: '1:1',
-    cover: { src: './archive/social/saemteo-daangn/slide-01.jpg', width: 900, height: 900 },
-    slides: makeSlides('./archive/social/saemteo-daangn', 'slide', Array(7).fill([900, 900])),
-  },
-  {
     id: 'boheomdaum-driver-cards',
-    num: '36',
+    num: '31',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '보험다움',
@@ -724,37 +675,12 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
 
   // =========================================================================
-  // 4. 썸네일·브랜딩 (6)
+  // 4. 썸네일 (4)
   // =========================================================================
   {
-    id: 'heldongsan-brand-kit',
-    num: '37',
-    category: 'branding',
-    viewerType: 'slide-deck',
-    brand: '헬동산 (HELDONGSAN)',
-    statusTag: '브랜딩',
-    title: '브랜드 아이덴티티 키트 — House Monolith',
-    description: '피트니스 부동산 매거진을 위해 건축 집 모놀리스와 덤벨 네거티브 공간을 결합한 심볼·응용 가이드 5장입니다.',
-    formatLabel: '16:10 · 5슬라이드',
-    aspect: '16:10',
-    cover: { src: './archive/thumbs/heldongsan-brand-kit/slide-01.jpg', width: 1280, height: 800 },
-    slides: makeSlides(
-      './archive/thumbs/heldongsan-brand-kit',
-      'slide',
-      Array(5).fill([1280, 800]),
-      [
-        '01 / Final Identity — 헬동산 워드마크 & House Monolith 심볼',
-        '02 / The Brief — 건축적·에디토리얼·숫자 기반 피트니스 부동산 매거진 방향성',
-        '03 / Final Design — 소형 사이즈(16px~64px) 시인성 및 다크 버전 확장 컷',
-        '04 / In Use — 소셜 프로필·웹사이트·명함·간판·앱 아이콘·파비콘 적용',
-        '05 / Next Steps — 전 채널 배포 체크리스트',
-      ]
-    ),
-  },
-  {
     id: 'yt-thumb-restoration',
-    num: '38',
-    category: 'branding',
+    num: '32',
+    category: 'thumbnail',
     viewerType: 'slide-deck',
     brand: '이름 없는 복원실',
     statusTag: '유튜브 패키징',
@@ -776,8 +702,8 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'yt-thumb-anime',
-    num: '39',
-    category: 'branding',
+    num: '33',
+    category: 'thumbnail',
     viewerType: 'slide-deck',
     brand: '애니 인물록',
     statusTag: '유튜브 패키징',
@@ -798,32 +724,9 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
     ),
   },
   {
-    id: 'yt-thumb-ssul',
-    num: '40',
-    category: 'branding',
-    viewerType: 'slide-deck',
-    brand: '썰정집',
-    statusTag: '유튜브 패키징',
-    title: '감동 사연 쇼츠 대표 커버 3종',
-    description: 'v16 포맷 전환 이후 상단 2줄 제목·흐린 실사풍 장면·하단 감정 자막 톤을 통일한 쇼츠 커버 3종입니다.',
-    formatLabel: '9:16 · 3종',
-    aspect: '16:9',
-    cover: { src: './archive/thumbs/yt-ssul/cover.jpg', width: 1280, height: 720 },
-    slides: makeSlides(
-      './archive/thumbs/yt-ssul',
-      'thumb',
-      Array(3).fill([405, 720]),
-      [
-        'PC방에 처음 오신 할머니가 알바생에게 한 부탁',
-        '목욕탕에서 린스 빌린 아주머니가 한 일',
-        '커피를 받고 마음이 따뜻해진 이유는?',
-      ]
-    ),
-  },
-  {
     id: 'yt-thumb-boheomroad',
-    num: '41',
-    category: 'branding',
+    num: '34',
+    category: 'thumbnail',
     viewerType: 'slide-deck',
     brand: '보험로드',
     statusTag: '실무 썸네일',
@@ -845,8 +748,8 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-kmong-thumbs',
-    num: '42',
-    category: 'branding',
+    num: '35',
+    category: 'thumbnail',
     viewerType: 'slide-deck',
     brand: '씨드릿',
     statusTag: '서비스 썸네일',
@@ -872,24 +775,9 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
 
 export const ARCHIVE_FILTERS: { id: ArchiveCategory; label: string; count: number }[] = [
   { id: 'all', label: '전체', count: ARCHIVE_WORKS.length },
-  {
-    id: 'video',
-    label: '광고·브랜드 영상',
-    count: ARCHIVE_WORKS.filter((w) => w.category === 'video').length,
-  },
-  {
-    id: 'detail',
-    label: '상세페이지·웹',
-    count: ARCHIVE_WORKS.filter((w) => w.category === 'detail').length,
-  },
-  {
-    id: 'social',
-    label: '숏폼·캐러셀',
-    count: ARCHIVE_WORKS.filter((w) => w.category === 'social').length,
-  },
-  {
-    id: 'branding',
-    label: '썸네일·브랜딩',
-    count: ARCHIVE_WORKS.filter((w) => w.category === 'branding').length,
-  },
+  ...ARCHIVE_SECTIONS.map((sec) => ({
+    id: sec.id as ArchiveCategory,
+    label: sec.filterLabel,
+    count: ARCHIVE_WORKS.filter((w) => w.category === sec.id).length,
+  })),
 ];

@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import type { ArchiveMediaFrame, ArchiveWorkItem } from '../data/archiveWorks';
+import {
+  getArchiveSectionMeta,
+  type ArchiveMediaFrame,
+  type ArchiveWorkItem,
+} from '../data/archiveWorks';
 
 interface ArchiveViewerModalProps {
   item: ArchiveWorkItem | null;
@@ -88,6 +92,7 @@ export function ArchiveViewerModal({
       ? item.slides[Math.min(slideIdx, item.slides.length - 1)]
       : null;
 
+  const sectionMeta = item ? getArchiveSectionMeta(item.category) : null;
   const isWideDetail = item?.aspect === '16:10' || item?.aspect === '16:9';
 
   return (
@@ -118,13 +123,19 @@ export function ArchiveViewerModal({
             >
               <div className="archive-modal-topbar">
                 <div className="archive-modal-meta mono">
+                  {sectionMeta && (
+                    <>
+                      <span className="archive-modal-category">
+                        {sectionMeta.code} / {sectionMeta.sectionTitle}
+                      </span>
+                      <span>·</span>
+                    </>
+                  )}
                   <span className="archive-modal-index">
                     {String(currentIdx + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
                   </span>
                   <span>/</span>
                   <span>{item.brand}</span>
-                  <span>/</span>
-                  <span>{item.statusTag}</span>
                 </div>
                 <div className="archive-modal-controls">
                   {prevItem && (
@@ -213,13 +224,19 @@ export function ArchiveViewerModal({
             >
               <div className="archive-modal-topbar archive-modal-topbar--sticky">
                 <div className="archive-modal-meta mono">
+                  {sectionMeta && (
+                    <>
+                      <span className="archive-modal-category">
+                        {sectionMeta.code} / {sectionMeta.sectionTitle}
+                      </span>
+                      <span>·</span>
+                    </>
+                  )}
                   <span className="archive-modal-index">
                     {String(currentIdx + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
                   </span>
                   <span>/</span>
                   <span>{item.brand}</span>
-                  <span>/</span>
-                  <span>{item.formatLabel}</span>
                 </div>
                 <div className="archive-modal-controls">
                   {prevItem && (
@@ -302,13 +319,21 @@ export function ArchiveViewerModal({
             >
               <div className="archive-modal-topbar">
                 <div className="archive-modal-meta mono">
+                  {sectionMeta && (
+                    <>
+                      <span className="archive-modal-category">
+                        {sectionMeta.code} / {sectionMeta.sectionTitle}
+                      </span>
+                      <span>·</span>
+                    </>
+                  )}
                   <span className="archive-modal-index">
+                    {String(currentIdx + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+                  </span>
+                  <span>·</span>
+                  <span>
                     SLIDE {String(slideIdx + 1).padStart(2, '0')} / {String(item.slides.length).padStart(2, '0')}
                   </span>
-                  <span>/</span>
-                  <span>{item.brand}</span>
-                  <span>/</span>
-                  <span>{item.statusTag}</span>
                 </div>
                 <div className="archive-modal-controls">
                   {prevItem && (

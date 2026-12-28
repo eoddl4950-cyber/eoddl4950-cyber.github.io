@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ARCHIVE_FILTERS,
+  ARCHIVE_SECTIONS,
   ARCHIVE_WORKS,
   type ArchiveCategory,
+  type ArchiveCategoryKey,
   type ArchiveWorkItem,
 } from '../data/archiveWorks';
 import { CONTACT_EMAIL } from '../data/studioPortfolio';
@@ -41,10 +43,47 @@ export function ArchivePage({ onBackToMain }: ArchivePageProps) {
   const [selectedItem, setSelectedItem] = useState<ArchiveWorkItem | null>(null);
   const reduced = useReducedMotion();
 
-  const filteredItems = useMemo(() => {
-    if (activeCategory === 'all') return ARCHIVE_WORKS;
-    return ARCHIVE_WORKS.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+  const itemsByCategory = useMemo(() => {
+    const map: Record<ArchiveCategoryKey, ArchiveWorkItem[]> = {
+      video: [],
+      detail: [],
+      social: [],
+      thumbnail: [],
+    };
+    for (const item of ARCHIVE_WORKS) {
+      map[item.category].push(item);
+    }
+    return map;
+  }, []);
+
+  const visibleSections = useMemo(() => {
+    const sections =
+      activeCategory === 'all'
+        ? ARCHIVE_SECTIONS
+        : ARCHIVE_SECTIONS.filter((sec) => sec.id === activeCategory);
+    return sections.map((sec) => ({
+      ...sec,
+      items: itemsByCategory[sec.id],
+    }));
+  }, [activeCategory, itemsByCategory]);
+
+  const visibleCount = useMemo(
+    () => visibleSections.reduce((acc, sec) => acc + sec.items.length, 0),
+    [visibleSections]
+  );
+
+  // Modal Prev/Next navigates cleanly within the active item's section/filtered list
+  const modalItems = useMemo(() => {
+    if (!selectedItem) return [];
+    return itemsByCategory[selectedItem.category];
+  }, [selectedItem, itemsByCategory]);
+
+  const handleSectionJump = (secId: ArchiveCategoryKey) => {
+    const el = document.getElementById(`archive-sec-${secId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <div className="archive-page">
@@ -65,29 +104,30 @@ export function ArchivePage({ onBackToMain }: ArchivePageProps) {
             <div className="archive-top-meta mono">
               <span>WORKS ARCHIVE / 2024—2026</span>
               <span>·</span>
-              <span>TOTAL {String(ARCHIVE_WORKS.length).padStart(2, '0')} ITEMS</span>
+              <span>TOTAL {ARCHIVE_WORKS.length} ITEMS</span>
             </div>
           </div>
 
           {/* Archive Heading */}
           <div className="section-head-row archive-head-row">
             <div>
-              <span className="kicker-code">WORKS ARCHIVE / DIRECT PLAY &amp; INSPECTION</span>
+              <span className="kicker-code">WORKS ARCHIVE / CURATED EXHIBITION ROOMS</span>
               <h1 id="archive-heading" className="archive-page-title">
                 작업물 아카이브
               </h1>
               <p className="section-subtitle archive-page-subtitle">
-                광고·브랜드 영상, 상세페이지·웹 콘셉트, 숏폼·캐러셀, 썸네일·브랜딩 작업물을
-                클릭해 직접 재생하거나 원본 해상도로 스크롤해 확인할 수 있습니다.
+                광고·홍보 영상, 상세페이지·랜딩·웹, 숏폼·캐러셀·카드뉴스, 썸네일을 카테고리별
+                섹션으로 구분해 정리했습니다. 각 작업을 클릭해 바로 재생하거나 원본 해상도로
+                확인할 수 있습니다.
               </p>
             </div>
             <span className="mono archive-showing-count">
-              SHOWING {String(filteredItems.length).padStart(2, '0')} /{' '}
+              SHOWING {String(visibleCount).padStart(2, '0')} /{' '}
               {String(ARCHIVE_WORKS.length).padStart(2, '0')}
             </span>
           </div>
 
-          {/* Studio FNT Sharp Underline Filter Tabs */}
+          {/* Sticky Filter Tabs & Section Quick-Jump Bar */}
           <div className="works-control-bar archive-control-bar">
             <div className="filter-tabs" role="tablist" aria-label="작업물 카테고리 필터">
               {ARCHIVE_FILTERS.map((tab) => {
@@ -115,62 +155,113 @@ export function ArchivePage({ onBackToMain }: ArchivePageProps) {
                 );
               })}
             </div>
+
+            {activeCategory === 'all' && (
+              <nav className="archive-jump-nav" aria-label="섹션 바로가기">
+                <span className="archive-jump-label mono">JUMP</span>
+                {ARCHIVE_SECTIONS.map((sec) => (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    className="archive-jump-btn pressable"
+                    onClick={() => handleSectionJump(sec.id)}
+                  >
+                    <span className="mono">{sec.code}</span>
+                    <span>{sec.jumpLabel}</span>
+                  </button>
+                ))}
+              </nav>
+            )}
           </div>
 
-          {/* Archive Gallery Grid */}
+          {/* Curated Category Exhibition Sections */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeCategory}
-              className="archive-grid"
+              className="archive-sections"
               initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? { opacity: 1 } : { opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              {filteredItems.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="archive-card"
-                  data-viewer-type={item.viewerType}
-                  data-archive-id={item.id}
-                  onClick={() => setSelectedItem(item)}
-                  aria-label={`${item.brand} ${item.title} 뷰어 열기`}
+              {visibleSections.map((sec, sectionIdx) => (
+                <section
+                  key={sec.id}
+                  id={`archive-sec-${sec.id}`}
+                  className="archive-section"
+                  data-archive-section={sec.id}
+                  aria-labelledby={`archive-sec-heading-${sec.id}`}
                 >
-                  <div className={`archive-card-frame ${getFrameModifier(item)}`}>
-                    <img
-                      src={item.cover.src}
-                      width={item.cover.width}
-                      height={item.cover.height}
-                      alt={`${item.brand} — ${item.title}`}
-                      loading={idx < 9 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      className={`archive-card-img ${
-                        item.category === 'branding' || item.aspect === '16:10'
-                          ? 'is-contain'
-                          : 'is-cover'
-                      }`}
-                    />
-                    <span className="archive-card-badge mono">{getCardBadgeLabel(item)}</span>
-                    {item.viewerType === 'video' && (
-                      <span className="archive-play-pill mono" aria-hidden="true">
-                        ▶ PLAY
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="archive-card-meta">
-                    <div className="archive-card-line-1 mono">
-                      <span className="gallery-num">{String(idx + 1).padStart(2, '0')}</span>
-                      <span className="gallery-dot">/</span>
-                      <span>{item.brand}</span>
-                      <span className="gallery-dot">/</span>
-                      <span className="archive-status-tag">{item.statusTag}</span>
+                  <header className="archive-section-head">
+                    <div className="archive-section-head-main">
+                      <div className="archive-section-heading-row">
+                        <span className="archive-section-code mono">{sec.code} /</span>
+                        <h2
+                          id={`archive-sec-heading-${sec.id}`}
+                          className="archive-section-title"
+                        >
+                          {sec.sectionTitle}
+                        </h2>
+                      </div>
+                      <p className="archive-section-desc">{sec.description}</p>
                     </div>
-                    <h2 className="archive-card-title">{item.title}</h2>
-                    <p className="archive-card-desc">{item.description}</p>
+                    <span className="archive-section-count mono">
+                      {sec.items.length} ITEMS
+                    </span>
+                  </header>
+
+                  <div className="archive-grid">
+                    {sec.items.map((item, idx) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="archive-card"
+                        data-viewer-type={item.viewerType}
+                        data-archive-id={item.id}
+                        onClick={() => setSelectedItem(item)}
+                        aria-label={`${sec.sectionTitle} ${item.brand} ${item.title} 뷰어 열기`}
+                      >
+                        <div className={`archive-card-frame ${getFrameModifier(item)}`}>
+                          <img
+                            src={item.cover.src}
+                            width={item.cover.width}
+                            height={item.cover.height}
+                            alt={`${item.brand} — ${item.title}`}
+                            loading={sectionIdx === 0 && idx < 6 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            className={`archive-card-img ${
+                              item.category === 'thumbnail' || item.aspect === '16:10'
+                                ? 'is-contain'
+                                : 'is-cover'
+                            }`}
+                          />
+                          <span className="archive-card-badge mono">
+                            {getCardBadgeLabel(item)}
+                          </span>
+                          {item.viewerType === 'video' && (
+                            <span className="archive-play-pill mono" aria-hidden="true">
+                              ▶ PLAY
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="archive-card-meta">
+                          <div className="archive-card-line-1 mono">
+                            <span className="gallery-num">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span className="gallery-dot">/</span>
+                            <span className="archive-brand-name">{item.brand}</span>
+                            <span className="gallery-dot">/</span>
+                            <span className="archive-status-tag">{item.statusTag}</span>
+                          </div>
+                          <h3 className="archive-card-title">{item.title}</h3>
+                          <p className="archive-card-desc">{item.description}</p>
+                        </div>
+                      </button>
+                    ))}
                   </div>
-                </button>
+                </section>
               ))}
             </motion.div>
           </AnimatePresence>
@@ -196,7 +287,7 @@ export function ArchivePage({ onBackToMain }: ArchivePageProps) {
 
       <ArchiveViewerModal
         item={selectedItem}
-        items={filteredItems}
+        items={modalItems}
         onClose={() => setSelectedItem(null)}
         onNavigate={setSelectedItem}
       />
