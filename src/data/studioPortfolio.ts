@@ -159,7 +159,7 @@ export const HERO_METRICS: StudioMetric[] = [
   {
     value: '8개 케이스',
     label: '7개 브랜드·채널 (앱 · 마케팅 · AX)',
-    detail: '단독 채널 4개 · 협업 서비스 4개 케이스 (출시·SEO/AEO/GEO·QA)',
+    detail: '단독 채널 4개 · 협업 서비스 4개 케이스 (앱 공동 개발·출시·SEO/AEO/GEO·QA)',
   },
 ];
 
@@ -169,20 +169,20 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     num: '01',
     title: '트래블소셜 · 여행 동행 앱',
     englishTitle: 'TRAVEL SOCIAL · PRODUCT LAUNCH',
-    subtitle: '지도 기반 여행 동행 앱 기획·제작·스토어 출시',
+    subtitle: '지도 기반 여행 동행 앱 공동 기획·개발·스토어 출시',
     period: '2025—2026',
     categories: ['product', 'ax'],
-    categoryCode: '앱 기획·출시 / QA',
-    ownershipBadge: '공동 기획·제작·출시',
+    categoryCode: '앱 기획·개발·출시 / QA',
+    ownershipBadge: '공동 기획·개발·출시',
     isCollaborative: true,
     headlineMetric: 'iOS 출시 · Android 검증',
-    headlineMetricLabel: '기획→제작→스토어 출시 공동 수행',
+    headlineMetricLabel: '기획→개발→스토어 출시 공동 수행',
     oneLineInsight:
-      '지도 기반 여행 동행 앱의 기획부터 UI/UX 개선, 실기기 QA, iOS App Store 출시와 Android 출시 전 전략까지 팀 공동으로 완주했습니다.',
+      '지도 기반 여행 동행 앱의 기획·개발·UI/UX·실기기 QA·iOS App Store 출시 및 Android 검증까지 전 과정을 공동 수행했습니다.',
     marketerAngle:
-      '안드로이드 출시 전 타깃 여행자의 탐색·참여 동선을 기준으로 초기 유입·마케팅 전략을 수립하고, 첫 진입 장벽을 낮추는 지도·동행 카드·오픈채팅 화면 구성을 다듬었습니다.',
+      '안드로이드 출시 전 마케팅·유입 전략을 수립하고, 타깃 여행자의 탐색·참여 동선에 맞춰 지도·동행 카드·오픈채팅 화면 흐름과 진입 장벽을 직접 구현·개선했습니다.',
     axAngle:
-      '개발 파트너와 기획·제작·스토어 출시를 공동 수행하며 앱 화면 UI/UX 개선, 실기기 테스트 및 QA 체크리스트 점검, Android Play Console 검증까지 출시 전 과정을 체계화했습니다.',
+      '2인 팀으로 앱 기획부터 AI 코딩 도구를 활용한 기능·화면 개발, UI/UX 구현, 실기기 QA, iOS App Store(id6808584661) 출시 및 Android Play Console 검증까지 상용 모바일 앱 배포 전 과정을 직접 수행했습니다.',
     layoutHint: 'wide-left',
     visualKind: 'wide-plate',
     images: [
@@ -196,27 +196,27 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     ],
     previewImage: './images/travelsocial-app.jpg',
     metrics: [
-      { value: 'iOS App Store', label: '실제 스토어 출시 완료 (id6808584661)' },
-      { value: 'Android 검증', label: '실기기 QA 체크리스트·Play Console 점검' },
-      { value: '출시 전 전략', label: 'UI/UX 화면 개선·초기 유입 마케팅 기획' },
+      { value: 'iOS App Store', label: '공동 개발·정식 출시 (id6808584661)' },
+      { value: 'Android 검증', label: '실기기 QA·Play Console 배포 점검' },
+      { value: '기획→개발→출시', label: '기능·UI/UX 직접 구현 및 출시 전략' },
     ],
     roleSplit: {
-      mineLabel: '본인 담당 범위',
-      mine: '앱 기획·제작·스토어 출시 공동 수행, 앱 화면 UI/UX 개선, 실기기 테스트 및 QA 체크리스트 점검, 안드로이드 출시 전 마케팅·유입 전략 기획',
-      partnerLabel: '협업 범위 (개발 파트너)',
-      partner: '모바일 앱 핵심 개발·백엔드 인프라·스토어 빌드 배포 총괄',
+      mineLabel: '본인 수행 범위',
+      mine: '앱 기획·기능 및 화면 개발(AI 코딩 도구 활용 포함)·UI/UX 구현·실기기 QA·iOS App Store 출시 및 Android Play Console 검증·출시 전 마케팅 전략 수립',
+      partnerLabel: '운영 형태',
+      partner: '2인 팀 공동 기획·개발·출시 (기획·기능 구현·화면 개발·실기기 QA·스토어 출시 전 과정 공동 수행)',
     },
     stages: {
       background:
         '혼자 떠나는 여행자가 현지에서 식사·액티비티·택시 이동을 함께할 동행을 찾으려 해도, 기존 커뮤니티는 시간·장소·인원이 흩어져 있어 즉시 만나기 어려웠습니다.',
       reframe:
-        '게시판 목록 중심이 아니라 지도 위 핀으로 장소·시간·예산·인원을 한눈에 확인하고, 동행 상세 카드에서 바로 참여·오픈채팅으로 이어지는 제품 흐름으로 설계했습니다.',
+        '게시판 목록 중심이 아니라 지도 위 핀으로 장소·시간·예산·인원을 한눈에 확인하고, 동행 상세 카드에서 바로 참여·오픈채팅으로 이어지는 제품 구조로 기획하고 직접 구현했습니다.',
       workflow:
-        '개발 파트너와 기획부터 제작·스토어 출시까지 공동으로 진행했습니다. 본인은 앱 화면 UI/UX 개선 사항을 정리하고 실기기 테스트와 QA 체크리스트 점검, Android 검증·Play Console 준비, 안드로이드 출시 전 마케팅·유입 전략 기획을 맡았습니다.',
+        '2인 팀으로 기획부터 기능·화면 개발(AI 코딩 도구 활용 포함), UI/UX 구현, 실기기 QA, iOS App Store 출시와 Android Play Console 검증, 출시 전 마케팅 전략 수립까지 전 과정을 공동으로 수행했습니다.',
       results:
-        '공식 웹사이트(travelsocial.app)와 iOS App Store(id6808584661) 정식 출시를 완료했고, Android 출시 전 검증과 초기 유입 전략 기반을 구축했습니다.',
+        '공식 웹사이트(travelsocial.app)와 iOS App Store(id6808584661) 상용 앱 정식 출시를 완주했고, Android 실기기 검증과 출시 전 초기 유입 전략 기반을 함께 구축했습니다.',
       retrospect:
-        '출시 직전 실기기 QA와 사용자 흐름 점검을 병행하며 개발 관점에서 놓치기 쉬운 문구·동선 마찰을 다수 줄였습니다. 제품 출시와 마케팅 유입을 하나의 주기로 묶어 설계하는 기준을 다졌습니다.',
+        '직접 기능과 화면을 개발하고 실기기 QA·사용자 흐름 점검까지 병행하며 기획 의도가 실제 배포 앱에 그대로 반영되게 만드는 속도를 체감했습니다. 제품 개발·출시와 마케팅 유입을 하나의 주기로 묶어 설계하는 기준을 다졌습니다.',
     },
     links: [
       { label: '공식 웹사이트', href: 'https://travelsocial.app' },
@@ -260,10 +260,10 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       { value: '29건 운영', label: '스레드 공식 계정 시작·화법 정립 (~11/3)' },
     ],
     roleSplit: {
-      mineLabel: '본인 담당 범위',
+      mineLabel: '본인 수행 범위',
       mine: '인스타 매거진 v3 전 과정(주제·표지·사진·훅·게시 주기 기획, 초안 01~59호·발행 보관 14편·45호 삿포로편 직접 업로드), 스레드 공식 계정 시작·화법 정립·직접 운영(11/3까지 29건 기록)',
-      partnerLabel: '협업 범위 (제품 팀)',
-      partner: '트래블소셜 앱 제품 개발 및 서비스 운영과 채널 방향 공유',
+      partnerLabel: '운영 형태',
+      partner: '2인 팀 공동 개발·출시 앱의 공식 콘텐츠 마케팅·채널 운영 전담',
     },
     stages: {
       background:
@@ -824,7 +824,7 @@ export const CAREER_ENTRIES: CareerEntry[] = [
   {
     period: '2024.05 — 현재',
     title: '콘텐츠 마케팅 & AI 업무 자동화 운영',
-    detail: '유튜브 3개 채널(170편+)·미우 메모(32개 매장) 단독 운영, 트래블소셜·씨드릿·모아조 협업 수행 및 QA',
+    detail: '유튜브 3개 채널(170편+)·미우 메모(32개 매장) 단독 운영, 트래블소셜 공동 개발·출시 및 씨드릿·모아조 협업',
   },
   {
     period: '2023.10 — 2024.05',
@@ -834,7 +834,7 @@ export const CAREER_ENTRIES: CareerEntry[] = [
   {
     period: '2021.03 — 2023.06',
     title: '대한민국 육군 공병 중위 전역 (ROTC)',
-    detail: '육군 공병 장교 복무 및 전역 · 후임 및 장병 대상 안보 교육·군사학 교육 수행',
+    detail: '육군 공병 장교 복무 및 전역 · 군대 용어가 낯선 용사들을 위해 용어집을 직접 만들어 안보·군사학 교육 수행',
   },
   {
     period: '2017.03 — 2021.02',

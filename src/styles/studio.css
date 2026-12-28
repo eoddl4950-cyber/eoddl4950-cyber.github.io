@@ -1193,7 +1193,7 @@ div[id] {
 
 /* Monograph Gallery Visuals */
 .monograph-visuals {
-  margin: 32px 0;
+  margin: 22px 0;
 }
 
 .monograph-image-grid {
@@ -1221,7 +1221,7 @@ div[id] {
 
 .monograph-image-btn img {
   width: 100%;
-  max-height: 520px;
+  max-height: 360px;
   object-fit: contain;
   margin: 0 auto;
 }

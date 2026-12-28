@@ -65,7 +65,7 @@ export function OpeningSection() {
               건축공학을 전공하고 육군 공병 장교(ROTC, 중위 전역)로 복무한 뒤, 디지털트윈·공간정보 IT 기업(에이에스티홀딩스
               DT공공2팀)에서 사무 업무를 수행하며 조직의 문서 흐름과 프로세스를 익혔습니다. 2024년 5월부터는 콘텐츠
               마케팅과 AI 업무 자동화를 직접 운영하며, 유튜브 3개 채널·멀티채널 맛집 아카이브·SEO/AEO/GEO 웹사이트·모바일
-              앱 출시와 QA까지 <strong>문제가 있는 현장에서 직접 부딪혀 구조로 풀어내는 일</strong>을 해 왔습니다.
+              앱 공동 개발·출시와 QA까지 <strong>문제가 있는 현장에서 직접 부딪혀 구조로 풀어내는 일</strong>을 해 왔습니다.
             </p>
 
             {/* 3-Column Architectural Attitude Hairline Grid */}
