@@ -73,6 +73,11 @@ export interface LoopStep {
   rule: string;
 }
 
+export interface ToolCategoryRow {
+  category: string;
+  tools: string[];
+}
+
 export interface CareerEntry {
   period: string;
   title: string;
@@ -513,8 +518,24 @@ export const AI_LOOP_STEPS: LoopStep[] = [
   },
 ];
 
-export const TOOL_STACK_LIST =
-  'Claude · ChatGPT(Codex) · Gemini · FLUX · Whisper · Remotion · FFmpeg · Premiere Pro · CapCut';
+export const TOOL_CATEGORIES: ToolCategoryRow[] = [
+  {
+    category: 'AI · 자동화',
+    tools: ['Claude (Claude Code)', 'ChatGPT (Codex)', 'Gemini', 'Antigravity', 'Whisper'],
+  },
+  {
+    category: 'AI 이미지 · 영상 · 음성',
+    tools: ['Midjourney', 'FLUX', 'Kling', 'Higgsfield', 'ElevenLabs', 'Fish Audio'],
+  },
+  {
+    category: '디자인 · 영상 편집',
+    tools: ['Figma', 'Photoshop', 'Canva', 'Premiere Pro', 'CapCut', 'Remotion', 'FFmpeg'],
+  },
+  {
+    category: '기획 · 설계 · 운영',
+    tools: ['Notion', 'Obsidian', 'Excel', 'GitHub', 'YouTube Studio', 'AutoCAD', 'SketchUp', 'Revit'],
+  },
+];
 
 export const CAREER_ENTRIES: CareerEntry[] = [
   {

@@ -1,4 +1,4 @@
-import { AI_LOOP_STEPS, TOOL_STACK_LIST } from '../data/studioPortfolio';
+import { AI_LOOP_STEPS, TOOL_CATEGORIES } from '../data/studioPortfolio';
 
 export function MethodSection() {
   return (
@@ -34,13 +34,34 @@ export function MethodSection() {
             ))}
           </div>
 
-          {/* Compact Tools & Transparency Strip */}
+          {/* 4-Row Categorized Tools & Transparency Strip */}
           <div className="method-summary-strip">
-            <div className="method-summary-row">
+            <div className="method-summary-head">
               <span className="method-summary-label">TOOLS · 사용 도구</span>
-              <p className="method-summary-tools mono">{TOOL_STACK_LIST}</p>
+              <span className="mono" style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>
+                04 CATEGORIES
+              </span>
             </div>
-            <div className="method-summary-row">
+
+            {TOOL_CATEGORIES.map((row) => (
+              <div key={row.category} className="method-summary-row method-tool-row">
+                <span className="method-tool-category">{row.category}</span>
+                <p className="method-summary-tools mono">
+                  {row.tools.map((tool, idx) => (
+                    <span key={tool}>
+                      <span className="method-tool-item">{tool}</span>
+                      {idx < row.tools.length - 1 && (
+                        <span className="method-tool-sep" aria-hidden="true">
+                          {' · '}
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            ))}
+
+            <div className="method-summary-row method-transparency-row">
               <span className="method-summary-label">TRANSPARENCY · 운영 원칙</span>
               <p className="method-summary-text">
                 제작에 쓰는 코드는 AI 코딩 도구(Codex, Claude Code)로 만들었습니다. 저는 무엇을 만들지, 어떤 기준을

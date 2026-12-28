@@ -1426,23 +1426,38 @@ div[id] {
   color: var(--ink-secondary);
 }
 
-/* Compact Tools & Operating Principle Strip */
+/* Compact 4-Category Tools & Operating Principle Strip */
 .method-summary-strip {
   margin-top: 20px;
   background: var(--bg-white);
   border: 1px solid var(--rule-strong);
 }
 
+.method-summary-head {
+  padding: 13px 24px;
+  border-bottom: 1px solid var(--rule-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-paper);
+}
+
 .method-summary-row {
-  padding: 18px 24px;
+  padding: 15px 24px;
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 8px 24px;
   align-items: baseline;
 }
 
-.method-summary-row + .method-summary-row {
+.method-tool-row + .method-tool-row {
   border-top: 1px solid var(--rule-light);
+}
+
+.method-transparency-row {
+  padding-block: 18px;
+  border-top: 1px solid var(--rule-strong);
 }
 
 .method-summary-label {
@@ -1454,11 +1469,27 @@ div[id] {
   white-space: nowrap;
 }
 
+.method-tool-category {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
 .method-summary-tools {
   margin: 0;
   font-size: 13px;
-  line-height: 1.68;
-  color: var(--ink);
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.method-tool-item {
+  display: inline;
+  white-space: nowrap;
+}
+
+.method-tool-sep {
+  color: var(--ink-muted);
 }
 
 .method-summary-text {
