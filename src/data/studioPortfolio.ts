@@ -96,14 +96,6 @@ export interface ChannelGroup {
   links: ProjectLink[];
 }
 
-export const NAV_ITEMS = [
-  { href: '#about', label: '소개' },
-  { href: '#works', label: '프로젝트 (7)' },
-  { href: '#archive', label: '작업물' },
-  { href: '#method', label: '일하는 방식' },
-  { href: '#info', label: '배경·채널' },
-] as const;
-
 export const ATTITUDE_SCENES: AttitudeScene[] = [
   {
     num: '01',
@@ -122,29 +114,6 @@ export const ATTITUDE_SCENES: AttitudeScene[] = [
     title: '손으로 부딪혀 답을 찾고 시스템으로 굳히는 태도',
     body: '첫 편을 16번째 시안(v16)까지 집요하게 고쳐 답을 찾고, 그 과정을 지침(SOP)과 자동화 도구로 남깁니다.',
     context: 'AX · 콘텐츠 운영',
-  },
-];
-
-export const HERO_METRICS: StudioMetric[] = [
-  {
-    value: '39.3% → 58.2%',
-    label: '썰정집 계속 시청 비율',
-    detail: '전환 전 89편 vs 후 38편 (YouTube Studio 2026-12-23)',
-  },
-  {
-    value: '170편+',
-    label: '유튜브 3개 채널 누적 공개',
-    detail: '썰정집 135 · 복원실 18 · 인물록 17',
-  },
-  {
-    value: '32개 매장',
-    label: '미우 메모 원소스 멀티유즈',
-    detail: '1회 방문 → 최대 5채널 패키지 제작',
-  },
-  {
-    value: '7개 프로젝트',
-    label: '단독 4채널 · 트래블소셜 · 씨드릿',
-    detail: '단독 4채널 · 트래블소셜 앱/매거진 · 씨드릿 (SEO/AEO/GEO)',
   },
 ];
 
@@ -423,8 +392,59 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     ],
   },
   {
-    id: 'unnamed-restoration',
+    id: 'boheomroad',
     num: '06',
+    title: '보험로드',
+    englishTitle: 'BOHEOMROAD · YOUTUBE CHANNEL',
+    subtitle: '정보성 보험 유튜브 채널 기획·제작·운영 (101편 공개)',
+    period: '2024—2026',
+    categories: ['marketing', 'ax'],
+    categoryCode: '마케팅·콘텐츠 / AX·자동화',
+    ownershipBadge: '대본·편집·썸네일·업로드 운영',
+    roleLine: '대본·화면 구성·썸네일 A/B 테스트·표현 검수·예약 업로드',
+    headlineMetric: '구독자 1.17천 · 1.8만 회',
+    oneLineInsight:
+      '규정이 엄격한 보험 정보 채널에서 대본·편집·썸네일 A/B 테스트·예약 업로드까지 전 과정을 맡아 구독자 1,170명+과 대표 영상 조회수 1.8만 회를 기록했습니다.',
+    layoutHint: 'wide-full',
+    visualKind: 'wide-panorama',
+    logos: [
+      {
+        src: './images/logos/boheomroad.png',
+        alt: '보험로드 유튜브 채널 공식 로고',
+        fit: 'cover',
+      },
+    ],
+    images: [
+      {
+        src: './images/boheomroad-showcase.jpg',
+        width: 1564,
+        height: 428,
+        alt: '보험로드 유튜브 정보성 가이드 대표 썸네일 3종: 간병인보험 가이드, 암보험 합리적 준비, 30대 직장인 단체보험',
+        caption: '보험로드 유튜브 대표 썸네일 3종(간병인보험·암보험·30대 직장인 단체보험) — 핵심 질문을 전면에 세운 클릭 패키징.',
+      },
+    ],
+    previewImage: './images/boheomroad-showcase.jpg',
+    metrics: [
+      { value: '1,170명+', label: '유튜브 채널 구독자 (2026-12-28 확인)' },
+      { value: '1.8만 회', label: '대표 종합보험 가이드 영상 조회수 (누적 2.8만 회+)' },
+      { value: '101편', label: '정보성 롱폼·쇼츠 누적 공개' },
+    ],
+    stages: {
+      problemAndPlan:
+        '보험 정보는 용어가 어렵고 과장·단정 표현에 대한 규정이 까다로워, 시청자가 끝까지 이해하면서도 신뢰할 수 있는 구조와 클릭을 부르는 패키징이 동시에 필요했습니다.',
+      execution:
+        '대본 구성부터 프리미어 프로 편집, 썸네일 2안 A·B 테스트, 예약 업로드까지 직접 운영했습니다. 실손보험 원고 검수 과정에서 “대부분 선택형 Ⅱ에 가입했다”처럼 근거가 없는 표현을 발견해 증권·약관 확인 안내로 고치는 등 표현 검증 기준을 적용했습니다.',
+      outcomeAndInsight:
+        '총 101편을 공개해 구독자 1,170명+과 대표 영상 단일 조회수 1.8만 회(누적 2.8만 회+)를 기록했습니다. 규정이 엄격한 업종일수록 근거 확인과 명확한 안내 문구가 콘텐츠 신뢰도와 지속 성장을 만든다는 기준을 익혔습니다.',
+    },
+    links: [
+      { label: '유튜브 보험로드', href: 'https://www.youtube.com/@%EB%B3%B4%ED%97%98%EB%A1%9C%EB%93%9C' },
+      { label: '대표 영상 (1.8만 회)', href: 'https://www.youtube.com/watch?v=RBGKVZInvh8' },
+    ],
+  },
+  {
+    id: 'unnamed-restoration',
+    num: '07',
     title: '이름 없는 복원실',
     englishTitle: 'UNNAMED RESTORATION ARCHIVE',
     subtitle: '유튜브 역사 인물 영상 18편 공개',
@@ -476,7 +496,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'anime-biography',
-    num: '07',
+    num: '08',
     title: '애니 인물록',
     englishTitle: 'ANIME BIOGRAPHY PIPELINE',
     subtitle: '유튜브 인물 서사 영상 17편 공개',
@@ -525,6 +545,37 @@ export const STUDIO_PROJECTS: StudioProject[] = [
         href: 'https://www.youtube.com/@%EC%95%A0%EB%8B%88%EC%9D%B8%EB%AC%BC%EB%A1%9D',
       },
     ],
+  },
+];
+
+export const NAV_ITEMS = [
+  { href: '#about', label: '소개' },
+  { href: '#works', label: `프로젝트 (${STUDIO_PROJECTS.length})` },
+  { href: '#archive', label: '작업물' },
+  { href: '#method', label: '일하는 방식' },
+  { href: '#info', label: '배경·채널' },
+] as const;
+
+export const HERO_METRICS: StudioMetric[] = [
+  {
+    value: '39.3% → 58.2%',
+    label: '썰정집 계속 시청 비율',
+    detail: '전환 전 89편 vs 후 38편 (YouTube Studio 2026-12-23)',
+  },
+  {
+    value: '270편+',
+    label: '유튜브 4개 채널 공개 영상',
+    detail: '썰정집 135 · 보험로드 101 · 복원실 18 · 인물록 17',
+  },
+  {
+    value: '32개 매장',
+    label: '미우 메모 원소스 멀티유즈',
+    detail: '1회 방문 → 최대 5채널 패키지 제작',
+  },
+  {
+    value: `${STUDIO_PROJECTS.length}개 프로젝트`,
+    label: '유튜브 4채널 · 미우 메모 · 트래블소셜 · 씨드릿',
+    detail: '유튜브 4채널 · 미우 메모 · 트래블소셜 앱/매거진 · 씨드릿 (SEO/AEO/GEO)',
   },
 ];
 
@@ -603,7 +654,7 @@ export const CAREER_ENTRIES: CareerEntry[] = [
   {
     period: '2024.05 — 현재',
     title: '콘텐츠 마케팅 & AI 업무 자동화 운영',
-    detail: '유튜브 3개 채널(170편+)·미우 메모(32개 매장) 단독 운영, 트래블소셜 공동 개발·출시·마케팅 및 씨드릿 협업',
+    detail: '유튜브 4개 채널(270편+)·미우 메모(32개 매장) 기획·제작·운영, 트래블소셜 공동 개발·출시·마케팅 및 씨드릿 협업',
   },
   {
     period: '2023.10 — 2024.05',
@@ -636,6 +687,7 @@ export const CHANNEL_GROUPS: ChannelGroup[] = [
     name: '유튜브 채널',
     links: [
       { label: '썰정집', href: 'https://www.youtube.com/@%EC%8D%B0%EC%A0%95%EC%A7%91' },
+      { label: '보험로드', href: 'https://www.youtube.com/@%EB%B3%B4%ED%97%98%EB%A1%9C%EB%93%9C' },
       { label: '이름 없는 복원실', href: 'https://www.youtube.com/@%EC%9D%B4%EB%A6%84%EC%97%86%EB%8A%94%EB%B3%B5%EC%9B%90%EC%8B%A4' },
       { label: '애니 인물록', href: 'https://www.youtube.com/@%EC%95%A0%EB%8B%88%EC%9D%B8%EB%AC%BC%EB%A1%9D' },
     ],

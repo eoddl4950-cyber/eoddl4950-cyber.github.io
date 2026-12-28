@@ -57,24 +57,39 @@ function CurtainReveal({
   );
 }
 
-function getGallerySlotClass(project: StudioProject, index: number, isFiltered: boolean): string {
+function getGallerySlotClasses(projects: StudioProject[], isFiltered: boolean): string[] {
   if (!isFiltered) {
-    switch (project.layoutHint) {
-      case 'wide-left':
-        return 'span-7';
-      case 'portrait-right':
-        return 'span-5 stagger-down';
-      case 'wide-full':
-        return 'span-12';
-      case 'landscape-half':
-        return index === 6 ? 'span-6 stagger-down' : 'span-6';
-    }
+    let halfCount = 0;
+    return projects.map((project) => {
+      switch (project.layoutHint) {
+        case 'wide-left':
+          halfCount = 0;
+          return 'span-7';
+        case 'portrait-right':
+          halfCount = 0;
+          return 'span-5 stagger-down';
+        case 'wide-full':
+          halfCount = 0;
+          return 'span-12';
+        case 'landscape-half': {
+          const isRight = halfCount % 2 === 1;
+          halfCount += 1;
+          return isRight ? 'span-6 stagger-down' : 'span-6';
+        }
+      }
+    });
   }
 
-  if (project.visualKind === 'wide-panorama') {
-    return 'span-12';
-  }
-  return index % 2 === 1 ? 'span-6 stagger-down' : 'span-6';
+  let halfCount = 0;
+  return projects.map((project) => {
+    if (project.visualKind === 'wide-panorama') {
+      halfCount = 0;
+      return 'span-12';
+    }
+    const isRight = halfCount % 2 === 1;
+    halfCount += 1;
+    return isRight ? 'span-6 stagger-down' : 'span-6';
+  });
 }
 
 export function WorksArchive({ onSelectProject, onOpenArchive }: WorksArchiveProps) {
@@ -103,6 +118,11 @@ export function WorksArchive({ onSelectProject, onOpenArchive }: WorksArchivePro
     if (activeCategory === 'all') return STUDIO_PROJECTS;
     return STUDIO_PROJECTS.filter((p) => p.categories.includes(activeCategory));
   }, [activeCategory]);
+
+  const gallerySlotClasses = useMemo(
+    () => getGallerySlotClasses(filteredProjects, activeCategory !== 'all'),
+    [filteredProjects, activeCategory]
+  );
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isFinePointer || reduced) return;
@@ -206,7 +226,7 @@ export function WorksArchive({ onSelectProject, onOpenArchive }: WorksArchivePro
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
               {filteredProjects.map((project, idx) => {
-                const slotClass = getGallerySlotClass(project, idx, activeCategory !== 'all');
+                const slotClass = gallerySlotClasses[idx];
                 return (
                   <button
                     key={project.id}
