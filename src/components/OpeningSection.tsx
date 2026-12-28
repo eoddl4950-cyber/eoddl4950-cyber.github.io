@@ -44,6 +44,15 @@ export function OpeningSection() {
           <aside className="about-aside">
             <div className="about-aside-sticky">
               <span className="kicker-code">00 / ABOUT</span>
+              <div className="about-portrait-frame">
+                <img
+                  src="./images/profile-minwoo.jpg"
+                  width={900}
+                  height={1157}
+                  alt="배민우 프로필 사진"
+                  className="about-portrait-img"
+                />
+              </div>
               <h2 className="about-name">
                 배민우
                 <span className="about-name-en">Minwoo Bae</span>

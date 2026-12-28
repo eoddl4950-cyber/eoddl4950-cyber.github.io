@@ -14,7 +14,6 @@ import {
   type ViewMode,
   type WorkCategory,
 } from '../data/studioPortfolio';
-import { MoajoConceptPoster } from './MoajoConceptPoster';
 
 interface WorksArchiveProps {
   onSelectProject: (project: StudioProject) => void;
@@ -67,12 +66,10 @@ function getGallerySlotClass(project: StudioProject, index: number, isFiltered: 
         return 'span-12';
       case 'landscape-half':
         return index === 6 ? 'span-6 stagger-down' : 'span-6';
-      case 'qa-poster':
-        return 'span-12';
     }
   }
 
-  if (project.visualKind === 'moajo-poster' || project.visualKind === 'wide-panorama') {
+  if (project.visualKind === 'wide-panorama') {
     return 'span-12';
   }
   return index % 2 === 1 ? 'span-6 stagger-down' : 'span-6';
@@ -219,9 +216,7 @@ export function WorksArchive({ onSelectProject }: WorksArchiveProps) {
                     aria-label={`${project.num} ${project.title} 모노그래프 열기`}
                   >
                     <CurtainReveal skipScrollGate={hasInteracted}>
-                      {project.visualKind === 'moajo-poster' ? (
-                        <MoajoConceptPoster />
-                      ) : project.visualKind === 'portrait-trio' ? (
+                      {project.visualKind === 'portrait-trio' ? (
                         <div className="gallery-trio-grid">
                           <div className="gallery-trio-primary">
                             <img

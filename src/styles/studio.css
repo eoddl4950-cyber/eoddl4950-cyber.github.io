@@ -337,6 +337,23 @@ div[id] {
   margin-bottom: 14px;
 }
 
+.about-portrait-frame {
+  width: 100%;
+  max-width: 224px;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--rule-light);
+  background: var(--bg-paper);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.about-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
 .about-name {
   margin: 0 0 12px;
   font-size: clamp(22px, 2.2vw, 28px);
@@ -775,121 +792,6 @@ div[id] {
   .gallery-item:hover .gallery-img-zoom {
     transform: scale(1.03);
   }
-}
-
-/* Moajo Architectural Product Concept & Flow Diagram (ZERO screenshots) */
-.moajo-poster {
-  width: 100%;
-  background: var(--bg-ink);
-  color: var(--ink-on-dark);
-  border: 1px solid var(--rule-strong);
-  padding: clamp(24px, 3vw, 40px);
-  display: grid;
-  grid-template-columns: 1fr 1.55fr;
-  gap: clamp(20px, 3vw, 40px);
-  transition: background-color 260ms ease;
-}
-
-.moajo-poster-left {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  border-right: 1px solid var(--rule-dark);
-  padding-right: clamp(16px, 2.5vw, 32px);
-}
-
-.moajo-poster-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--ink-on-dark-muted);
-}
-
-.moajo-poster-title {
-  margin: 10px 0 8px;
-  font-size: clamp(22px, 2.4vw, 32px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.24;
-}
-
-.moajo-poster-sub {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--ink-on-dark-muted);
-  line-height: 1.68;
-}
-
-.moajo-poster-note {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-on-dark-muted);
-  padding-top: 14px;
-  border-top: 1px solid var(--rule-dark);
-}
-
-.moajo-flow-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-top: 1px solid var(--rule-dark);
-  border-left: 1px solid var(--rule-dark);
-}
-
-.moajo-flow-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  flex: 1;
-}
-
-.moajo-flow-step {
-  padding: 18px 18px 20px;
-  border-right: 1px solid var(--rule-dark);
-  border-bottom: 1px solid var(--rule-dark);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.moajo-spec-platform {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-on-dark-muted);
-  letter-spacing: 0.05em;
-}
-
-.moajo-flow-heading {
-  font-size: clamp(16px, 1.45vw, 19px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.3;
-  color: var(--ink-on-dark);
-}
-
-.moajo-spec-desc {
-  font-size: 12.5px;
-  color: #c6c6c0;
-  line-height: 1.6;
-}
-
-.moajo-flow-bar {
-  padding: 12px 18px;
-  border-right: 1px solid var(--rule-dark);
-  border-bottom: 1px solid var(--rule-dark);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-on-dark-muted);
-}
-
-.moajo-flow-chain {
-  color: var(--ink-on-dark);
-  font-weight: 500;
 }
 
 /* Gallery Caption Typography */
@@ -1987,6 +1889,10 @@ div[id] {
     position: static;
   }
 
+  .about-portrait-frame {
+    max-width: 168px;
+  }
+
   .retrospect-right {
     padding-left: 0;
     border-left: 0;
@@ -2033,16 +1939,6 @@ div[id] {
 
   .gallery-item.stagger-down {
     margin-top: 0;
-  }
-
-  .moajo-poster {
-    grid-template-columns: 1fr;
-  }
-  .moajo-poster-left {
-    border-right: 0;
-    padding-right: 0;
-    border-bottom: 1px solid var(--rule-dark);
-    padding-bottom: 20px;
   }
 
   .monograph-metrics-bar,
@@ -2138,10 +2034,6 @@ div[id] {
   .channel-group-row {
     grid-template-columns: 1fr;
     gap: 6px;
-  }
-
-  .moajo-flow-row {
-    grid-template-columns: 1fr;
   }
 }
 

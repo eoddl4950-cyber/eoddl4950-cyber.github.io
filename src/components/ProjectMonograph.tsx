@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { ProjectImage, StudioProject } from '../data/studioPortfolio';
-import { MoajoConceptPoster } from './MoajoConceptPoster';
 
 interface ProjectMonographProps {
   project: StudioProject | null;
@@ -125,35 +124,31 @@ export function ProjectMonograph({
                 </div>
               </header>
 
-              {/* Visual Plate(s) or Moajo QA Spec Poster */}
+              {/* Visual Plate(s) */}
               <div className="monograph-visuals">
-                {project.images.length > 0 ? (
-                  <div
-                    className={`monograph-image-grid ${project.images.length > 1 ? 'multi' : ''}`}
-                  >
-                    {project.images.map((img) => (
-                      <figure key={img.src} className="monograph-figure">
-                        <button
-                          type="button"
-                          className="monograph-image-btn"
-                          onClick={() => setZoomImage(img)}
-                          aria-label={`${img.alt} 크게 보기`}
-                        >
-                          <img
-                            src={img.src}
-                            width={img.width}
-                            height={img.height}
-                            alt={img.alt}
-                          />
-                          <span className="monograph-zoom-hint">ZOOM +</span>
-                        </button>
-                        <figcaption className="monograph-figcaption">{img.caption}</figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                ) : (
-                  <MoajoConceptPoster />
-                )}
+                <div
+                  className={`monograph-image-grid ${project.images.length > 1 ? 'multi' : ''}`}
+                >
+                  {project.images.map((img) => (
+                    <figure key={img.src} className="monograph-figure">
+                      <button
+                        type="button"
+                        className="monograph-image-btn"
+                        onClick={() => setZoomImage(img)}
+                        aria-label={`${img.alt} 크게 보기`}
+                      >
+                        <img
+                          src={img.src}
+                          width={img.width}
+                          height={img.height}
+                          alt={img.alt}
+                        />
+                        <span className="monograph-zoom-hint">ZOOM +</span>
+                      </button>
+                      <figcaption className="monograph-figcaption">{img.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
               </div>
 
               {/* Explicit Ownership vs Collaboration Metadata Grid */}
@@ -200,22 +195,22 @@ export function ProjectMonograph({
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">02 / DIRECTION</span>
-                    {project.id === 'moajo' ? '기획 방향과 핵심 판단' : '가설 수정과 재정의'}
+                    <span className="monograph-stage-num">02 / REFRAME</span>
+                    가설 수정과 재정의
                   </div>
                   <p className="monograph-stage-text">{project.stages.reframe}</p>
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
-                    <span className="monograph-stage-num">03 / ARCHITECTURE</span>
-                    {project.id === 'moajo' ? '해결 구조' : '실행 워크플로우'}
+                    <span className="monograph-stage-num">03 / WORKFLOW</span>
+                    실행 워크플로우
                   </div>
                   <p className="monograph-stage-text">{project.stages.workflow}</p>
                 </div>
                 <div className="monograph-stage-row">
                   <div className="monograph-stage-label">
                     <span className="monograph-stage-num">04 / RESULTS</span>
-                    {project.id === 'moajo' ? '검증과 출시 준비' : '수치와 결과'}
+                    수치와 결과
                   </div>
                   <p className="monograph-stage-text">{project.stages.results}</p>
                 </div>

@@ -49,15 +49,14 @@ export interface StudioProject {
   oneLineInsight: string;
   marketerAngle: string;
   axAngle: string;
-  layoutHint: 'wide-left' | 'portrait-right' | 'wide-full' | 'landscape-half' | 'qa-poster';
+  layoutHint: 'wide-left' | 'portrait-right' | 'wide-full' | 'landscape-half';
   visualKind:
     | 'wide-plate'
     | 'wide-contain'
     | 'wide-panorama'
     | 'portrait-trio'
     | 'portrait-cover'
-    | 'landscape-cover'
-    | 'moajo-poster';
+    | 'landscape-cover';
   images: ProjectImage[];
   previewImage?: string;
   metrics: ProjectMetricItem[];
@@ -114,7 +113,7 @@ export interface ChannelGroup {
 
 export const NAV_ITEMS = [
   { href: '#about', label: '소개' },
-  { href: '#works', label: '프로젝트 (8)' },
+  { href: '#works', label: '프로젝트 (7)' },
   { href: '#method', label: '일하는 방식' },
   { href: '#info', label: '배경·채널' },
 ] as const;
@@ -157,9 +156,9 @@ export const HERO_METRICS: StudioMetric[] = [
     detail: '1회 방문 → 최대 5채널 패키지 제작',
   },
   {
-    value: '8개 케이스',
-    label: '7개 브랜드·채널 (앱 · 마케팅 · AX)',
-    detail: '단독 채널 4개 · 협업 서비스 4개 케이스 (앱 공동 개발·출시·SEO/AEO/GEO·프로덕트)',
+    value: '7개 프로젝트',
+    label: '단독 4채널 · 트래블소셜 · 씨드릿',
+    detail: '단독 4채널 · 트래블소셜 앱/매거진 · 씨드릿 (SEO/AEO/GEO)',
   },
 ];
 
@@ -239,9 +238,9 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     oneLineInsight:
       '앱 기능 홍보 대신 여행자가 저장·공유하고 싶은 인스타 매거진 v3와 스레드 공식 화법으로 초기 유입 구조를 전담 설계했습니다.',
     marketerAngle:
-      '주제·표지·사진·훅·게시 주기를 직접 결정하며 매거진 v3 초안 01~59호(발행 보관 14편, 45호 삿포로편 직접 업로드)를 구축했고, 스레드 공식 계정을 시작해 화법 정립과 29건 직접 운영을 수행했습니다.',
+      '주제·표지·사진·훅·게시 주기를 직접 결정하며 매거진 v3 초안 01~59호(발행 보관 14편, 45호 삿포로편 직접 업로드)를 구축했고, 스레드 공식 계정 화법 정립·29건 운영과 더불어 사전 모집 광고 영상을 직접 제작해 SNS에서 홍보했습니다.',
     axAngle:
-      '첫 화면 텍스트를 덜어내고 영상·훅을 강화하는 반복 개선 기준을 매거진 v3(캐러셀 + 나레이션 릴스) 제작 체계로 정리하고, 스레드 공식 화법 가이드로 일관된 발행 루틴을 만들었습니다.',
+      '첫 화면 텍스트를 덜어내고 영상·훅을 강화하는 반복 개선 기준을 매거진 v3(캐러셀 + 나레이션 릴스) 제작 체계로 정리하고, 사전 모집 광고 영상 제작과 스레드 공식 화법 가이드로 일관된 발행 루틴을 만들었습니다.',
     layoutHint: 'portrait-right',
     visualKind: 'portrait-cover',
     images: [
@@ -261,7 +260,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     ],
     roleSplit: {
       mineLabel: '본인 수행 범위',
-      mine: '인스타 매거진 v3 전 과정(주제·표지·사진·훅·게시 주기 기획, 초안 01~59호·발행 보관 14편·45호 삿포로편 직접 업로드), 스레드 공식 계정 시작·화법 정립·직접 운영(11/3까지 29건 기록)',
+      mine: '인스타 매거진 v3 전 과정(주제·표지·사진·훅·게시 주기 기획, 초안 01~59호·발행 보관 14편·45호 삿포로편 직접 업로드), 사전 모집 광고 영상 제작 및 SNS 홍보, 스레드 공식 계정 시작·화법 정립·직접 운영(11/3까지 29건 기록)',
       partnerLabel: '운영 형태',
       partner: '2인 팀 공동 개발·출시 앱의 공식 콘텐츠 마케팅·채널 운영 전담',
     },
@@ -271,9 +270,9 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       reframe:
         '첫 화면에 텍스트를 빼곡히 채우던 기존 카드 구성을 과감히 버리고, 첫 장 텍스트를 줄이고 사진·영상·강한 훅을 전면에 세운 인스타 매거진 v3(캐러셀 + 나레이션 릴스)와 친근한 스레드 공식 화법으로 재정의했습니다.',
       workflow:
-        '여행 시즌과 도시별 수요를 기준으로 주제·표지·사진·훅·게시 주기를 직접 결정했습니다. 매거진 v3 초안 01~59호를 제작·피드백하며 발행 보관 14편을 축적하고(45호 삿포로편 직접 업로드), 스레드 공식 계정을 열어 화법을 정립한 뒤 11월 3일까지 29건을 직접 게시했습니다.',
+        '여행 시즌과 도시별 수요를 기준으로 주제·표지·사진·훅·게시 주기를 직접 결정했습니다. 매거진 v3 초안 01~59호를 제작·피드백하며 발행 보관 14편을 축적하고(45호 삿포로편 직접 업로드), 사전 모집 광고 영상을 직접 제작해 SNS에서 홍보했으며, 스레드 공식 계정을 열어 화법을 정립한 뒤 11월 3일까지 29건을 직접 게시했습니다.',
       results:
-        '인스타그램(@travel_social.app) 매거진 v3와 스레드(@travel_social.app) 공식 채널의 제작 기준·화법·발행 체계를 구축해 앱 홍보와 여행 정보 유입을 자연스럽게 연결했습니다.',
+        '인스타그램(@travel_social.app) 매거진 v3, 사전 모집 SNS 홍보 영상, 스레드(@travel_social.app) 공식 채널의 제작 기준·화법·발행 체계를 구축해 앱 홍보와 여행 정보 유입을 자연스럽게 연결했습니다.',
       retrospect:
         '발행 체계와 화법 정립은 완수했으나 초기에 게시물별 저장·유입 전환 지표의 정기 추적 루틴이 부족했습니다. 이후 채널 운영에서는 제작과 동시에 지표 트래킹 단계를 필수 연결했습니다.',
     },
@@ -592,55 +591,6 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       },
     ],
   },
-  {
-    id: 'moajo',
-    num: '08',
-    title: '모아조',
-    englishTitle: 'MOAJO · LOCAL-FIRST CAPTURE INBOX',
-    subtitle: '링크·사진·메모·파일을 한곳에 모아 PC 작업으로 잇는 크로스플랫폼 수집함',
-    period: '2026',
-    categories: ['product'],
-    categoryCode: '프로덕트 기획 / 크로스플랫폼',
-    ownershipBadge: '프로덕트 기획·검증',
-    isCollaborative: true,
-    headlineMetric: '6형식 · 5플랫폼',
-    headlineMetricLabel: '로컬 우선 수집함 · 출시 준비 중',
-    oneLineInsight:
-      '메신저·탭·갤러리에 흩어지는 자료를 로그인 없이 즉시 담고, PC 작업실과 공유 링크(moajo.link)까지 한 흐름으로 잇기 위해 기획한 작업 수집함입니다.',
-    marketerAngle:
-      '“링크·사진·메모, 한곳에 모아조.”라는 핵심 약속을 중심으로 흩어진 자료 수집의 불편을 직관적으로 정리하고, 공유 링크(moajo.link) 수신자가 로그인 없이 열람한 뒤 내 수집함으로 자연스럽게 이어지는 구조를 설계했습니다.',
-    axAngle:
-      '수집한 링크·메모·캡처 묶음에 한 줄 맥락과 AI 할 일을 붙여두고, 같은 Wi-Fi와 클라우드 흐름을 거쳐 PC 작업 폴더와 AI 도구 활용으로 곧바로 꺼내 쓸 수 있는 로컬 우선 구조를 검증했습니다.',
-    layoutHint: 'qa-poster',
-    visualKind: 'moajo-poster',
-    images: [],
-    metrics: [
-      { value: '6가지 형식', label: '링크·텍스트·사진·영상·음성·파일 즉시 수집' },
-      { value: '5개 플랫폼', label: '웹 · macOS · Windows · iOS · Android' },
-      { value: '로컬 시작 · 웹 공유', label: '무로그인 수집 + moajo.link 비로그인 열람' },
-    ],
-    roleSplit: {
-      mineLabel: '기획 방향',
-      mine: '밖에서 휴대폰으로 모은 링크·사진·메모·파일이 흩어지지 않고, PC 작업실과 웹까지 맥락 그대로 이어지는 로컬 우선 작업 수집함',
-      partnerLabel: '대상 플랫폼 · 현황',
-      partner: '웹 · macOS · Windows · iOS · Android 크로스플랫폼 설계 및 출시 준비 중 (moajo.app)',
-    },
-    stages: {
-      background:
-        '이동 중 휴대폰에서 마주치는 레퍼런스 링크, 현장 사진, 짧은 음성, 파일이 메신저·브라우저 탭·사진 앱·메모 앱 여기저기에 흩어져 정작 PC에서 실제 작업을 시작할 때 원본과 맥락을 다시 찾기 어려웠습니다.',
-      reframe:
-        '단순 북마크 보관이 아니라 “폰에서 먼저 담고, PC에서 찾아 바로 쓰는 작업 수집함”으로 방향을 잡았습니다. 복잡한 폴더 설정이나 강제 입력 대신 6가지 형식을 공유 시트와 수집 패드로 즉시 담고, 설치 앱은 로그인 없이 로컬 수집을 바로 시작하도록 진입 장벽을 낮췄습니다.',
-      workflow:
-        '링크·텍스트·사진·영상·원음·파일 6형식을 한 수집함에 모으고 필요할 때만 카테고리·한 줄 메모·AI 할 일을 붙이는 구조로 설계했습니다. 같은 Wi-Fi에서 휴대폰과 PC(macOS·Windows) 간 원본이 이어지고, 필요한 항목만 골라 별도 공유 도메인(moajo.link)으로 보내면 받는 사람은 로그인 없이 열람할 수 있게 분리했습니다.',
-      results:
-        '파란빛을 덜어낸 무채색 다크 인터페이스 기준으로 웹·macOS·Windows·iOS·Android 5개 플랫폼의 수집·정리·공유 경험을 일관되게 검증하며 공식 안내 페이지(moajo.app) 운영과 스토어 출시 준비를 진행하고 있습니다.',
-      retrospect:
-        '기능을 많이 얹는 것보다 첫 실행에서 설명 없이 바로 담고 PC에서 원본을 다시 여는 한 번의 경험이 제품 신뢰를 결정한다는 기준을 확인했습니다. 미출시 제품 보호 원칙에 따라 앱 화면 캡처 대신 기획 방향과 해결 구조 중심으로 기록합니다.',
-    },
-    links: [
-      { label: '모아조 안내 (출시 전)', href: 'https://moajo.app' },
-    ],
-  },
 ];
 
 export const WORK_FILTERS: { id: WorkCategory; label: string; count: number }[] = [
@@ -825,7 +775,7 @@ export const CAREER_ENTRIES: CareerEntry[] = [
   {
     period: '2024.05 — 현재',
     title: '콘텐츠 마케팅 & AI 업무 자동화 운영',
-    detail: '유튜브 3개 채널(170편+)·미우 메모(32개 매장) 단독 운영, 트래블소셜 공동 개발·출시 및 씨드릿·모아조 협업',
+    detail: '유튜브 3개 채널(170편+)·미우 메모(32개 매장) 단독 운영, 트래블소셜 공동 개발·출시·마케팅 및 씨드릿 협업',
   },
   {
     period: '2023.10 — 2024.05',
@@ -877,12 +827,6 @@ export const CHANNEL_GROUPS: ChannelGroup[] = [
       { label: '씨드릿 (seedlit.co)', href: 'https://seedlit.co' },
       { label: 'AI 검색 진단 (/ai-seo/)', href: 'https://seedlit.co/ai-seo/' },
       { label: '캑터스 커리 클럽', href: 'https://cactuscurryclub.kr' },
-    ],
-  },
-  {
-    name: '모아조',
-    links: [
-      { label: '모아조 안내 (출시 전)', href: 'https://moajo.app' },
     ],
   },
 ];
