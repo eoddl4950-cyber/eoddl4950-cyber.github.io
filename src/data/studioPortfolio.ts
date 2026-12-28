@@ -99,6 +99,7 @@ export interface ChannelGroup {
 export const NAV_ITEMS = [
   { href: '#about', label: '소개' },
   { href: '#works', label: '프로젝트 (7)' },
+  { href: '#archive', label: '작업물' },
   { href: '#method', label: '일하는 방식' },
   { href: '#info', label: '배경·채널' },
 ] as const;

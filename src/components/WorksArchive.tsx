@@ -14,9 +14,11 @@ import {
   type ViewMode,
   type WorkCategory,
 } from '../data/studioPortfolio';
+import { ARCHIVE_WORKS } from '../data/archiveWorks';
 
 interface WorksArchiveProps {
   onSelectProject: (project: StudioProject) => void;
+  onOpenArchive: () => void;
 }
 
 function CurtainReveal({
@@ -75,7 +77,7 @@ function getGallerySlotClass(project: StudioProject, index: number, isFiltered: 
   return index % 2 === 1 ? 'span-6 stagger-down' : 'span-6';
 }
 
-export function WorksArchive({ onSelectProject }: WorksArchiveProps) {
+export function WorksArchive({ onSelectProject, onOpenArchive }: WorksArchiveProps) {
   const [activeCategory, setActiveCategory] = useState<WorkCategory>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('gallery');
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -391,6 +393,29 @@ export function WorksArchive({ onSelectProject }: WorksArchiveProps) {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Architectural CTA Strip to Dedicated Works Archive */}
+        <div className="works-archive-cta">
+          <div className="works-archive-cta-copy">
+            <span className="kicker-code" style={{ marginBottom: '6px' }}>
+              WORKS ARCHIVE / {ARCHIVE_WORKS.length} CREATIVE ASSETS
+            </span>
+            <p className="works-archive-cta-desc">
+              광고·브랜드 영상, 상세페이지·웹 콘셉트, 숏폼·캐러셀, 썸네일·브랜딩 원본 작업물을
+              전용 아카이브에서 바로 재생하고 스크롤해 볼 수 있습니다.
+            </p>
+          </div>
+          <a
+            href="#archive"
+            className="archive-cta-btn archive-cta-btn--solid pressable"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenArchive();
+            }}
+          >
+            <span>전체 작업물 아카이브 보기 →</span>
+          </a>
+        </div>
       </div>
 
       {/* Desktop-only Custom Studio Cursor Tag over Gallery Items */}
