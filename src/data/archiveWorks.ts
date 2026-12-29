@@ -33,7 +33,7 @@ export const ARCHIVE_SECTIONS: ArchiveSectionMeta[] = [
     filterLabel: '숏폼·캐러셀',
     jumpLabel: '숏폼·캐러셀',
     sectionTitle: '숏폼 · 캐러셀 · 카드뉴스',
-    description: '릴스 완성본과 인스타그램·메타·카카오·당근 멀티 슬라이드 작업물입니다.',
+    description: 'AI 3D 숏폼·릴스 완성본과 인스타그램·메타·카카오·당근 멀티 슬라이드 작업물입니다.',
   },
   {
     id: 'thumbnail',
@@ -452,11 +452,51 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
 
   // =========================================================================
-  // 3. 숏폼 · 캐러셀 · 카드뉴스 (13)
+  // 3. 숏폼 · 캐러셀 · 카드뉴스 (15)
   // =========================================================================
   {
-    id: 'miwoo-reel-musaek',
+    id: 'raccoon-ep01-toast',
     num: '19',
+    category: 'social',
+    viewerType: 'video',
+    brand: '오리지널 AI 숏폼',
+    statusTag: 'AI 3D 애니메이션',
+    title: '라쿤 연구원 EP.01 — 사라진 토스트 실험',
+    description: '일관된 캐릭터·조명·카메라 컷을 유지하며, 토스트 굽기를 기록하는 라쿤 연구원과 몰래 훔쳐 먹는 고양이 조수의 코믹한 반전을 연출한 12초 AI 3D 숏폼입니다.',
+    formatLabel: '9:16 · 12.2초',
+    aspect: '9:16',
+    cover: { src: './archive/posters/raccoon-ep01-toast.jpg', width: 720, height: 1280 },
+    video: {
+      src: './archive/videos/raccoon-ep01-toast.mp4',
+      width: 720,
+      height: 1280,
+      durationSec: 12.2,
+      hasAudio: true,
+    },
+  },
+  {
+    id: 'raccoon-ep02-milk',
+    num: '20',
+    category: 'social',
+    viewerType: 'video',
+    brand: '오리지널 AI 숏폼',
+    statusTag: 'AI 3D 애니메이션',
+    title: '라쿤 연구원 EP.02 — 우유 증발 미스터리',
+    description: '방울 경계선까지 설치한 라쿤 연구원 뒤에서 고양이 조수가 빨대로 우유를 훔쳐 마시는 기승전결을 다컷 일관성으로 완성한 30초 AI 3D 숏폼입니다.',
+    formatLabel: '9:16 · 30.0초',
+    aspect: '9:16',
+    cover: { src: './archive/posters/raccoon-ep02-milk.jpg', width: 720, height: 1280 },
+    video: {
+      src: './archive/videos/raccoon-ep02-milk.mp4',
+      width: 720,
+      height: 1280,
+      durationSec: 30.0,
+      hasAudio: true,
+    },
+  },
+  {
+    id: 'miwoo-reel-musaek',
+    num: '21',
     category: 'social',
     viewerType: 'video',
     brand: '미우 메모',
@@ -476,7 +516,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-reel-jjimagi',
-    num: '20',
+    num: '22',
     category: 'social',
     viewerType: 'video',
     brand: '미우 메모',
@@ -496,7 +536,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-reel-sogongju',
-    num: '21',
+    num: '23',
     category: 'social',
     viewerType: 'video',
     brand: '미우 메모',
@@ -516,7 +556,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-carousel-musaek',
-    num: '22',
+    num: '24',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '미우 메모',
@@ -530,7 +570,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-carousel-9gongtan',
-    num: '23',
+    num: '25',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '미우 메모',
@@ -544,7 +584,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-carousel-jjimagi',
-    num: '24',
+    num: '26',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '미우 메모',
@@ -558,7 +598,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'miwoo-carousel-hongsam',
-    num: '25',
+    num: '27',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '미우 메모',
@@ -572,7 +612,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-meta-card-01',
-    num: '26',
+    num: '28',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -586,7 +626,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-meta-card-02',
-    num: '27',
+    num: '29',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -600,7 +640,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-kakao-moment',
-    num: '28',
+    num: '30',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -633,7 +673,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-daangn-news',
-    num: '29',
+    num: '31',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -647,7 +687,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-daangn-profile',
-    num: '30',
+    num: '32',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '씨드릿',
@@ -661,7 +701,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'boheomdaum-driver-cards',
-    num: '31',
+    num: '33',
     category: 'social',
     viewerType: 'slide-deck',
     brand: '보험다움',
@@ -679,7 +719,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   // =========================================================================
   {
     id: 'yt-thumb-restoration',
-    num: '32',
+    num: '34',
     category: 'thumbnail',
     viewerType: 'slide-deck',
     brand: '이름 없는 복원실',
@@ -702,7 +742,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'yt-thumb-anime',
-    num: '33',
+    num: '35',
     category: 'thumbnail',
     viewerType: 'slide-deck',
     brand: '애니 인물록',
@@ -725,7 +765,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'yt-thumb-boheomroad',
-    num: '34',
+    num: '36',
     category: 'thumbnail',
     viewerType: 'slide-deck',
     brand: '보험로드',
@@ -748,7 +788,7 @@ export const ARCHIVE_WORKS: ArchiveWorkItem[] = [
   },
   {
     id: 'seedlit-kmong-thumbs',
-    num: '35',
+    num: '37',
     category: 'thumbnail',
     viewerType: 'slide-deck',
     brand: '씨드릿',
